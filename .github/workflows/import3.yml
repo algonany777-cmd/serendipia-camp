@@ -1,0 +1,66 @@
+name: import-site-3
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download site from Netlify
+        run: |
+          set -e
+          mkdir -p img
+          cat > /tmp/sums.txt <<'SUMS'
+          bceb92b162d46c3daf00f93d7c41f3ae5e07aaf0d55c3938eeba4640f3f24eca  index.html
+          be855afd4b29b1c4ffcf8595b5bac4e94dd292c6eac46f8936e960fc712cad90  README.txt
+          33ab014177b3a8d0d137057adfaa2758710678d55213915857aa88520d3ddc04  img/airbounce.jpg
+          1b3cbfdfbebee17f05b9d6d42a8bbef0ca6588d3e30c0ca6d79adf4950bf1f4a  img/f-building.jpg
+          913292fabd8f5d3343c5d69ccc02f0f8c5623662878e71c84bde79a6413e6f6c  img/f-locker.jpg
+          f975210fab9a6fd5cab1bf7a61a1306da4496f975b844df4bb139fb35741ff0f  img/f-powder.jpg
+          c3d4bdb1cac82b6f9725487e23cc3352c65f7e59bfced730991c4ba17b5f1178  img/f-power.jpg
+          9192dfab0d5686dcf9919c8f28f50db7dcee16825845e6267df959267f1c93e5  img/f-shower.jpg
+          bc5e68e7bfc901f19fbb5d74137f89ec19cddf4a7b5de0e7120b1c00e957085d  img/f-sink.jpg
+          37c72c06708a67723b32474755b8d544c07e09b2ca31f25df2789857e101f478  img/f-sink2.jpg
+          335a98795cd9ff441344769e5a3ab4afe6e4da430a87ac41b755ebe6179fd4cd  img/f-table.jpg
+          fe2ec97ab8d0458e183010203c0a0e9bcd80c39ffed6233f272f654f4496c27b  img/ger.jpg
+          cd4a9568119a7f35d25e75d6087fb5a5ae0cbb589d109b00cc230c88f2c352ab  img/indoor.jpg
+          0d391899c252e2580e0afa71907a6f48c5000738cec4cc766c8bf12b35a0cd55  img/magic-market.jpg
+          b632d870a5adf80ee65673a824b4db70605c546408cb3f6eb4a8e033c6a3dca1  img/map.jpg
+          5ef2602152e87a696c86b17065f4fff52b9311226ef33dff51b87bd4958953fc  img/pod-village.jpg
+          2a3b21e6754b9584eb609cbaecff999ee99268fc45f46f832dac7dcd441e514d  img/pod1.jpg
+          285a71eae3aedb870bf890de5bd32437ab502222ab2717b0e35c23d8ceae3a9e  img/pool.jpg
+          b00f879f88fc30ea5f7092a3af7b6a8ad7ec9895b212d2d97473492a4ad954d1  img/rabbit-feed.jpg
+          51f4faa49940fd4b25d60ea379f6631c35c7312ede44ccc6042b89725b863991  img/rabbit.jpg
+          e1628766905179eef7fe883f1fbd33b19ec1d096a0b20da94167e1a225e6e5f5  img/rabbit2.jpg
+          fc9fc08c7145cc0d1c21161ef6de7443a45a9a7595a33475f734b3b9dbbdeba6  img/sand.jpg
+          25bc34e40d347c7b747ab82091b1e1cf40cdd5a3dc991856b36beb74811697a5  img/sauna.jpg
+          e712fcd317928d06a572a0e816d5c539d7a9e1c756d71038059594f8ed26a7ab  img/sled.jpg
+          00c1c197bb1aab14602f0ab34c51c14e172034c7acf93e54fa6f3d1e79f9a413  img/store.jpg
+          246cab356d61797969d459935bf514355661612d0423033319e32cce6b667039  img/trampoline.jpg
+          a302a05275612559276ea175bd1e7f508a08cd388b2f2eb0a64e79d2966acb9a  img/woozoo.jpg
+          f7558c8b862060f1ef8f2755ae3c6b9be7f06174d40a163ca80d136f9584c3fd  img/zone-a.jpg
+          df52cdbdae2435edce230f8825d50d123b47d7943053085cbab95a4141c2eaa8  img/zone-b.jpg
+          879272a21b16323bf99a0fab457e18ec1fbca4523991c4a4c8e026aab6fe0b17  img/zone-c.jpg
+          e97250d15459d905c41c7e3098b627cbec1c3698e01ec7eb6d5903bb6b5a7603  img/zone-d.jpg
+          57a82e5d88f7cb49364eb300fd04d14337dbaa8f0bd7ac962672ff324bba8c39  img/zone-k.jpg
+          SUMS
+          awk '{print $2}' /tmp/sums.txt | while read f; do
+            curl -fsSL "https://serendipia-camp.netlify.app/$f" -o "$f"
+          done
+          cp index.html /tmp/raw.html
+          want=$(grep ' index.html$' /tmp/sums.txt | cut -d' ' -f1)
+          for re in 's#<script[^>]*/\.netlify/[^>]*></script>\n##' 's#\n<script[^>]*/\.netlify/[^>]*></script>##' 's#<script[^>]*/\.netlify/[^>]*></script>##' 's#\s*<script[^>]*/\.netlify/[^>]*></script>##' 's#<script[^>]*/\.netlify/[^>]*></script>\s*##'; do
+            perl -0pe "$re" /tmp/raw.html > index.html
+            [ "$(sha256sum index.html | cut -d' ' -f1)" = "$want" ] && { echo "matched: $re"; break; }
+          done
+          sha256sum -c --quiet /tmp/sums.txt
+          echo serendipia-camp.com > CNAME
+          touch .nojekyll
+      - name: Commit
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add -A
+          git commit -m "Import site from Netlify"
+          git push
