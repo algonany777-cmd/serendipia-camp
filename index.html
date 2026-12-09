@@ -573,7 +573,7 @@ for(const f of document.querySelectorAll('form')){
  f.addEventListener('submit',async e=>{
   e.preventDefault();const ok=f.querySelector('.ok');const fd=new FormData(f);fd.append('_subject','[세렌디피아] '+fd.get('구분')+' - '+(fd.get('name')||''));
   try{if(!SITE.formspreeId)throw 0;const r=await fetch('https://formspree.io/f/'+SITE.formspreeId,{method:'POST',headers:{'Accept':'application/json'},body:fd});if(!r.ok)throw 0;
-   ok.textContent=f.dataset.kind+'이(가) 접수됐어요. 순서대로 연락드릴게요.';f.reset();}
+   ok.textContent=f.dataset.kind+(f.dataset.kind==='문의'?'가':'이')+' 접수됐어요. 순서대로 연락드릴게요.';f.reset();}
   catch(_){ok.textContent='지금은 온라인 접수가 어려워요. 010-6557-9600으로 전화나 문자 주시면 바로 안내해 드릴게요.';}
   ok.classList.add('show');
  });
