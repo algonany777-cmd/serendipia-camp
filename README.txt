@@ -9,13 +9,13 @@ index.html 아래쪽 <script> 안에 있는 "const SITE = {" 부분을 찾으세
 지금은 이렇게 되어 있어요.
 
   const SITE = {
-    podCount: 5,   // 우주선 글램핑 대수
+    podCount: 0,   // 우주선 글램핑 대수 (0이면 표기 안 함)
     gerCount: 4,   // 게르 글램핑 동 수
     camfitUrl: '',
     formspreeId: 'xoewjqpr'
   };
 
-- podCount: 숫자만 바꾸면 사이트 전체의 "우주선 N대" 문구가 함께 바뀝니다. (예: 5 → 6)
+- podCount: 0이면 우주선 대수를 표기하지 않아요. 숫자를 넣으면 "우주선 글램핑 N대"로 함께 바뀝니다.
 - gerCount: 숫자만 바꾸면 사이트 전체의 "게르 N동" 문구가 함께 바뀝니다.
 - camfitUrl: 캠핏 예약 페이지 주소를 따옴표 안에 넣으면 "캠핑, 글램핑 예약" 버튼
   (오른쪽 위, 휴대폰 하단 바)이 그 주소로 연결됩니다.
