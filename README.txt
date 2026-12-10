@@ -11,13 +11,14 @@
    indoor.jpg(실내놀이터) trampoline.jpg(트램펄린) sand.jpg(모래놀이터) sauna.jpg(찜질방) store.jpg(매점)
    pod-village.jpg(우주선 글램핑 대표·예상 이미지) pod1.jpg(실제 객실) map.jpg(배치도) rabbit.jpg(아기 토끼) magic-market.jpg(마술쇼·어린이 장터) rabbit2.jpg(토끼장 실제 사진)
   편의시설 실제 사진: f-shower(샤워실) f-powder(파우더룸) f-locker(탈의실) f-building(화장실·샤워장 건물) f-sink(야외 개수대) f-sink2(실내 개수대) f-power(사이트 전기함) f-table(피크닉 테이블)
-   zone-a.jpg zone-b.jpg zone-c.jpg zone-d.jpg zone-k.jpg(캠핑 구역별 사진) ger.jpg(W존 게르 글램핑 예상 이미지) woozoo.jpg(마스코트 우주)
+   zone-a.jpg zone-b.jpg zone-c.jpg zone-d.jpg zone-k.jpg(캠핑 구역별 사진) ger.jpg(W존 게르 글램핑 예상 이미지)
+   pod-g1~pod-g8.jpg(우주선 객실 미리 보기, 제조사 예시 사진) woozoo.jpg(마스코트 우주)
 5. 저장한 뒤 GitHub 저장소에 파일을 다시 올리면(아래 [GitHub Pages 게시] 3번) 1~2분 뒤 반영됩니다.
 
 
 [캠핏 예약 버튼]
 index.html 아래쪽 SITE 설정의 camfitUrl 에 캠핏 예약 페이지 주소를 따옴표 안에 넣으면
-우측 상단과 휴대폰 하단 바의 "캠핏 예약" 버튼이 그 주소로 연결됩니다. 비워 두면 "캠핏 예약 연결 준비 중" 안내 창이 뜹니다.
+우측 상단과 휴대폰 하단 바의 "캠핑, 글램핑 예약" 버튼이 그 주소로 연결됩니다. 비워 두면 "온라인 예약 연결 준비 중" 안내 창이 뜹니다.
 
 
 [대기명단·문의 폼 받기 - Formspree, 무료]

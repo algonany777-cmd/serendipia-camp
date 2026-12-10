@@ -104,9 +104,9 @@ input,select,textarea{font:16px "Noto Sans KR",sans-serif;padding:11px 12px;bord
 footer{background:var(--deep);color:#cdd8cb;font-size:14px}
 footer .wrap{display:grid;gap:8px}footer .row{display:flex;flex-wrap:wrap;gap:4px 22px}
 footer a{color:#fff;text-decoration:underline}
-.mascot{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.mascot{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
 .mascot img{width:100%;border-radius:24px;display:block;box-shadow:0 14px 40px rgba(0,0,0,.18)}
-@media(max-width:700px){.mascot{grid-template-columns:minmax(0,1fr)}.mascot figure{max-width:320px;margin:0 auto}}
+@media(max-width:900px){.mascot{grid-template-columns:minmax(0,1fr)}}
 .view{display:none}.view.on{display:block}
 [id]{scroll-margin-top:90px}
 .notice{background:var(--sun);color:#3a2a00;text-align:center;font-weight:700;font-size:15px;padding:8px 16px}
@@ -159,7 +159,7 @@ dialog.pop .cta{justify-content:center}
  <nav class="menu" aria-label="주 메뉴">
   <a href="#camping">사이트·요금</a><a href="#glamping">우주선 글램핑<span class="soon">2027 봄</span></a><a href="#ger">게르 글램핑<span class="soon">오픈 예정</span></a><a href="#play">놀이시설</a><a href="#guide">이용 안내</a><a href="#contact">예약·문의</a>
  </nav>
- <a class="btn sm camfit" href="#">캠핏 예약</a>
+ <a class="btn sm camfit" href="#">캠핑, 글램핑 예약</a>
 </div></header>
 <div class="notice">2027년 1월 오픈 · 1월부터 예약 접수 · 예약은 전화로 <a href="tel:01065579600">010-6557-9600</a></div>
 
@@ -197,7 +197,7 @@ dialog.pop .cta{justify-content:center}
  </div></div>
 
  <div class="band"><div class="wrap mascot">
-  <figure><img src="img/woozoo.jpg" alt="밝은 크림색 진돗개 우주 매니저가 혀를 내밀고 웃고 있는 사진" loading="lazy"></figure>
+  <figure><img src="img/woozoo.jpg" alt="이달의 우수직원 포스터: 고객 만족 1위 직원, 우주 매니저님. 진돗개, 2살, 수컷. 근무 중 졸음 208건, 고객 만족도 별 다섯 개, 대표 후기 매니저님 귀여워서 하루 연장했어요" loading="lazy"></figure>
   <div>
    <span class="badge">세렌디피아의 우수사원</span>
    <h2>우주 매니저를 소개합니다</h2>
@@ -351,6 +351,21 @@ dialog.pop .cta{justify-content:center}
   </ol>
   <figure style="margin-top:24px;max-width:860px"><img class="photo" src="img/pod1.jpg" alt="잔디 위에 설치된 우주선 글램핑 객실" loading="lazy"><figcaption>현재 설치 중인 실제 우주선 객실</figcaption></figure>
  </div></div>
+ <div class="band" id="pod-gallery"><div class="wrap">
+  <h2>우주선 객실 미리 보기</h2>
+  <p class="lead">들어설 우주선과 같은 캡슐형 모델의 바깥과 안쪽 모습이에요. 통창 너머 풍경, 천창, 거실·주방·욕실까지 미리 둘러보세요.</p>
+  <div class="fgrid" style="margin-top:16px">
+   <figure><img src="img/pod-g2.jpg" alt="밤에 테두리 조명이 켜진 흰색 캡슐형 우주선 객실 외관" loading="lazy"><figcaption>밤이 되면 테두리에 불이 켜져요</figcaption></figure>
+   <figure><img src="img/pod-g1.jpg" alt="숲속 경사지에 나란히 선 흰색 캡슐형 우주선 객실들" loading="lazy"><figcaption>숲속에 착륙한 우주선</figcaption></figure>
+   <figure><img src="img/pod-g3.jpg" alt="잔디 위 흰색 우주선 객실과 야외 테이블" loading="lazy"><figcaption>문 앞 잔디와 야외 테이블</figcaption></figure>
+   <figure><img src="img/pod-g4.jpg" alt="천창과 통유리 너머로 숲이 보이는 우주선 침실" loading="lazy"><figcaption>천창이 있는 침실</figcaption></figure>
+   <figure><img src="img/pod-g5.jpg" alt="양쪽 통유리 창으로 햇살이 들어오는 우주선 거실" loading="lazy"><figcaption>통유리 거실</figcaption></figure>
+   <figure><img src="img/pod-g6.jpg" alt="큰 창 앞 식탁과 냉장고가 있는 우주선 다이닝 공간" loading="lazy"><figcaption>창가 식탁과 냉장고</figcaption></figure>
+   <figure><img src="img/pod-g7.jpg" alt="싱크대가 있는 주방과 식탁, 안쪽 복도" loading="lazy"><figcaption>주방</figcaption></figure>
+   <figure><img src="img/pod-g8.jpg" alt="대리석 벽과 세면대, 비데가 있는 욕실" loading="lazy"><figcaption>개별 욕실</figcaption></figure>
+  </div>
+  <p class="note" style="margin-top:14px">제조사 제공 예시 이미지예요. 실제 객실의 구성과 인테리어는 다를 수 있어요.</p>
+ </div></div>
  <div class="band sand" id="ger"><div class="wrap g2">
   <figure><img class="photo" src="img/ger.jpg" alt="W-1부터 W-4까지 파쇄석 위 나무 데크에 줄지어 선 흰색 게르 글램핑, 데크에서 식사하는 가족들" loading="lazy"><figcaption>완공 후 예상 이미지 (연출)</figcaption></figure>
   <div>
@@ -443,7 +458,7 @@ dialog.pop .cta{justify-content:center}
   <h2>매점 메뉴</h2>
   <div class="scroll"><table style="max-width:620px">
    <thead><tr><th>메뉴</th><th style="text-align:right">가격</th></tr></thead>
-   <tbody><tr><td>캐릭터컵 슬러시 (리필 2,000원)</td><td class="n">5,000원</td></tr><tr><td>일반 슬러시</td><td class="n">3,000원</td></tr><tr><td>아메리카노 (HOT / ICE)</td><td class="n">3,000 / 3,500원</td></tr><tr><td>쌍화차 · 생강차 · 율무차 · 유자차 · 핫초코</td><td class="n">2,500원</td></tr><tr><td>미숫가루</td><td class="n">3,000원</td></tr><tr><td>라면 (멀티쿠커 조리)</td><td class="n">현장 안내</td></tr></tbody>
+   <tbody><tr><td>캐릭터컵 슬러시 (리필 2,000원)</td><td class="n">5,000원</td></tr><tr><td>일반 슬러시</td><td class="n">3,000원</td></tr><tr><td>커피 (HOT / ICE)</td><td class="n">3,000원</td></tr><tr><td>쌍화차 · 생강차 · 율무차 · 유자차 · 핫초코</td><td class="n">2,500원</td></tr><tr><td>미숫가루</td><td class="n">3,000원</td></tr><tr><td>라면 (멀티쿠커 조리)</td><td class="n">현장 안내</td></tr></tbody>
   </table></div>
  </div></div>
 </section>
@@ -517,13 +532,13 @@ dialog.pop .cta{justify-content:center}
 </div></footer>
 
 <dialog class="pop" id="camfitPop" aria-labelledby="camfitPopT">
- <h3 id="camfitPopT">캠핏 예약 연결 준비 중이에요</h3>
+ <h3 id="camfitPopT">온라인 예약 연결 준비 중이에요</h3>
  <p>곧 캠핏에서 바로 예약하실 수 있어요. 지금은 아래 번호로 전화 주시면 예약을 도와드릴게요.</p>
  <p style="font-family:Jua;font-size:28px;color:var(--accent);margin:-6px 0 18px">010-6557-9600</p>
  <div class="cta"><button class="btn" type="button" id="camfitClose">확인</button></div>
 </dialog>
 
-<div class="callbar"><a class="btn camfit" href="#">캠핏 예약</a><a class="btn line" style="color:#fff" href="#contact">문의 남기기</a></div>
+<div class="callbar"><a class="btn camfit" href="#">캠핑, 글램핑 예약</a><a class="btn line" style="color:#fff" href="#contact">문의 남기기</a></div>
 
 <script>
 /* ===== 쉽게 고치는 설정 =====
@@ -537,7 +552,7 @@ const SITE = {
   /* 대기명단·문의 접수용 Formspree 폼 ID (README.txt 참고).
      예: https://formspree.io/f/abcdwxyz 이면 formspreeId: 'abcdwxyz'
      비워 두면 폼 대신 전화 안내 문구가 나옵니다. */
-  formspreeId: 'xoewjqpr'
+  formspreeId: ''
 };
 /* ========================== */
 {
@@ -573,7 +588,7 @@ for(const f of document.querySelectorAll('form')){
  f.addEventListener('submit',async e=>{
   e.preventDefault();const ok=f.querySelector('.ok');const fd=new FormData(f);fd.append('_subject','[세렌디피아] '+fd.get('구분')+' - '+(fd.get('name')||''));
   try{if(!SITE.formspreeId)throw 0;const r=await fetch('https://formspree.io/f/'+SITE.formspreeId,{method:'POST',headers:{'Accept':'application/json'},body:fd});if(!r.ok)throw 0;
-   ok.textContent=f.dataset.kind+(f.dataset.kind==='문의'?'가':'이')+' 접수됐어요. 순서대로 연락드릴게요.';f.reset();}
+   ok.textContent=f.dataset.kind+'이(가) 접수됐어요. 순서대로 연락드릴게요.';f.reset();}
   catch(_){ok.textContent='지금은 온라인 접수가 어려워요. 010-6557-9600으로 전화나 문자 주시면 바로 안내해 드릴게요.';}
   ok.classList.add('show');
  });
