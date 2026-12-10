@@ -9,13 +9,13 @@ index.html 아래쪽 <script> 안에 있는 "const SITE = {" 부분을 찾으세
 지금은 이렇게 되어 있어요.
 
   const SITE = {
-    podCount: 0,   // 우주선 글램핑 대수 (0이면 표기 안 함)
+    podCount: 5,   // 우주선 글램핑 대수
     gerCount: 4,   // 게르 글램핑 동 수
     camfitUrl: '',
     formspreeId: 'xoewjqpr'
   };
 
-- podCount: 0이면 우주선 대수를 표기하지 않아요. 숫자를 넣으면 "우주선 글램핑 N대"로 함께 바뀝니다.
+- podCount: 숫자만 바꾸면 사이트 전체의 "우주선 N대" 문구가 함께 바뀝니다. (예: 5 → 6)
 - gerCount: 숫자만 바꾸면 사이트 전체의 "게르 N동" 문구가 함께 바뀝니다.
 - camfitUrl: 캠핏 예약 페이지 주소를 따옴표 안에 넣으면 "캠핑, 글램핑 예약" 버튼
   (오른쪽 위, 휴대폰 하단 바)이 그 주소로 연결됩니다.
@@ -36,6 +36,7 @@ img 폴더 안의 같은 이름 파일을 새 사진으로 덮어쓰세요.
   zone-a.jpg zone-b.jpg zone-c.jpg zone-d.jpg zone-k.jpg(캠핑 구역별 사진)
   pod-village.jpg(우주선 글램핑 대표·예상 이미지) pod1.jpg(설치 중인 실제 우주선)
   pod-g1~pod-g8.jpg(우주선 객실 미리 보기, 제조사 예시 사진)
+  case-1~case-5.jpg(같은 모델 시공 사례 · 전남 고흥. 우리 완공 사진이 생기면 교체)
   ger.jpg(W존 게르 글램핑 예상 이미지)
   편의시설 실제 사진: f-shower(샤워실) f-powder(파우더룸) f-locker(탈의실) f-building(화장실·샤워장 건물)
                       f-sink(야외 개수대) f-sink2(실내 개수대) f-power(사이트 전기함) f-table(피크닉 테이블)
