@@ -39,3 +39,13 @@ python jarvis.py
 - 전체 대화 기록을 유지해 맥락을 기억 (프롬프트 캐싱으로 비용 절감)
 - 안전 정책으로 거절되면 서버가 다른 모델로 자동 재시도 (`fallbacks: "default"`, 베타)
 - 성격·말투는 `jarvis.py`의 `SYSTEM_PROMPT`에서 수정
+
+## Claude Code를 자비스로 쓰기
+
+`CLAUDE.md`에 자비스의 역할, 기본 원칙, 작업 폴더가 정의되어 있습니다. 이 폴더를 `~/jarvis`로 두고 그 안에서 `claude`를 실행하면, Claude Code가 자비스로 동작합니다. 반복되는 작업은 `scripts/`에 스크립트로 저장해 다시 씁니다.
+
+```bash
+cp -r jarvis ~/jarvis
+cd ~/jarvis
+claude
+```
