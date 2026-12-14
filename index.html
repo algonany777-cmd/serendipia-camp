@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>세렌디피아 어반피크닉 양평</title>
-<meta name="description" content="수영장·슬라이드, 사계절 튜브 썰매장, 토끼 먹이주기, 에어바운스, 찜질방까지. 경기도 양평 단월면 가족 캠핑장 세렌디피아 어반피크닉. 2027년 1월 오픈, 1월부터 예약 접수. 2027년 봄 우주선 글램핑 오픈 예정.">
+<meta name="description" content="물 300톤 에어바운스 수영장·슬라이드, 사계절 튜브 썰매장, 토끼 먹이주기, 에어바운스, 찜질방까지. 경기도 양평 단월면 가족 캠핑장 세렌디피아 어반피크닉. 2027년 1월 오픈, 1월부터 예약 접수. 2027년 봄 우주선 글램핑 오픈 예정.">
 <meta property="og:title" content="세렌디피아 어반피크닉 양평 | 아이가 주인공이 되는 숲속 놀이 캠핑">
 <meta property="og:description" content="양평 단월면 가족 캠핑장. 2027년 1월 새 단장 오픈, 우주선 글램핑·게르 글램핑 오픈 예정.">
 <meta property="og:image" content="img/pool.jpg">
@@ -241,13 +241,33 @@ dialog.pop .cta{justify-content:center}
  .band{padding-top:40px;padding-bottom:40px}
 }
 @media(min-width:761px) and (max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* 근처 놀거리 */
+nav.menu{column-gap:16px}@media(min-width:861px){nav.menu{font-size:14.5px}}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 22px}
+.filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font:inherit;font-size:14px;font-weight:500;cursor:pointer;color:var(--ink)}
+.filters button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ncard{border:1px solid var(--line);border-radius:var(--r-md);padding:20px;display:flex;flex-direction:column;gap:6px;background:#fff}
+.ncard .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--sand);color:var(--forest)}
+.ncard .ic svg{width:24px;height:24px}
+.ncard .ic.fish{background:#e7f1fb;color:#1d5fa3}.ncard .ic.kid{background:#fff3d6;color:#8a5a00}.ncard .ic.nature{background:#e6f2ea;color:var(--forest)}
+.ncard h3{font-size:17px;margin:6px 0 0}
+.ncard .meta{font-size:13px;color:var(--soft);margin:0}
+.ncard .meta b{color:var(--ink)}
+.ncard p{margin:0;color:var(--body);font-size:15px}
+.ncard .tip{font-size:14px;background:var(--wash);border-radius:10px;padding:8px 12px;color:var(--ink)}
+.ncard .links{margin-top:auto;padding-top:8px;font-size:14px;display:flex;gap:12px;flex-wrap:wrap}
+.pkg{background:var(--forest);color:#fff;border-radius:var(--r-lg);padding:clamp(24px,4vw,40px)}
+.pkg h2{color:#fff}.pkg .lead{color:rgba(255,255,255,.88)}
+.pkg ol{margin:16px 0 0;padding-left:1.3em;display:grid;gap:6px}
+.pkg .tag{margin-bottom:10px;display:inline-block}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
  <a class="logo" href="#home"><img src="img/logo-mark.png" alt="" width="35" height="40"><span>세렌디피아 양평<small>Urban Picnic Yangpyeong</small></span></a>
  <nav class="menu" aria-label="주 메뉴">
-  <a href="#camping">사이트·요금</a><a href="#glamping">우주선 글램핑<span class="soon">2027 봄</span></a><a href="#ger">게르 글램핑<span class="soon">오픈 예정</span></a><a href="#play">놀이시설</a><a href="#guide">이용 안내</a><a href="#contact">예약·문의</a>
+  <a href="#camping">사이트·요금</a><a href="#glamping">우주선 글램핑<span class="soon">2027 봄</span></a><a href="#ger">게르 글램핑<span class="soon">오픈 예정</span></a><a href="#play">놀이시설</a><a href="#nearby">근처 관광지</a><a href="#group">현장학습</a><a href="#guide">이용 안내</a><a href="#contact">예약·문의</a>
  </nav>
  <a class="btn sm camfit" href="#contact">예약 문의</a>
 </div></header>
@@ -262,13 +282,13 @@ dialog.pop .cta{justify-content:center}
   <p>수영장과 슬라이드, 사계절 튜브 썰매장, 토끼 먹이주기, 에어바운스까지. 양평 단월면 숲속에서 온 가족이 하루 종일 노는 캠핑장입니다.</p>
   <div class="cta"><a class="btn" href="tel:01065579600">전화 예약</a><a class="btn line" href="#camping">사이트·요금 보기</a></div>
  </div></div>
- <div class="strip"><ul><li>양평 단월 계곡 옆</li><li>캠핑 29사이트</li><li>우주선 글램핑 2027년 봄</li><li>게르 글램핑 <span class="gers">4</span>동</li><li>수영장·슬라이드</li><li>사계절 튜브 썰매장</li><li>토끼 먹이주기</li></ul></div>
+ <div class="strip"><ul><li>양평 단월 계곡 옆</li><li>캠핑 29사이트</li><li>우주선 글램핑 2027년 봄</li><li>게르 글램핑 <span class="gers">4</span>동</li><li>300톤 에어바운스 수영장</li><li>사계절 튜브 썰매장</li><li>토끼 먹이주기</li></ul></div>
 
  <div class="band"><div class="wrap">
   <h2>놀 거리가 끊이지 않는 캠핑장</h2>
   <p class="lead">아이가 심심할 틈이 없도록 하루를 채웠습니다. 물놀이부터 동물 교감, 튜브 썰매와 에어바운스까지 온 가족이 함께 즐겨 보세요.</p>
   <div class="grid" style="margin-top:20px">
-   <article class="pcard"><img src="img/pool.jpg" alt="슬라이드가 있는 대형 물놀이 수영장에서 노는 아이들" loading="lazy"><div class="tx"><span class="when">6월 중순 주말 · 7~8월 매일</span><h3>수영장 · 슬라이드</h3><p>슬라이드와 튜브가 있는 야외 수영장.</p></div></article>
+   <article class="pcard"><img src="img/pool.jpg" alt="슬라이드가 있는 대형 물놀이 수영장에서 노는 아이들" loading="lazy"><div class="tx"><span class="when">6월 중순 주말 · 7~8월 매일</span><h3>에어바운스 수영장 · 슬라이드</h3><p>물 300톤 규모의 야외 에어바운스 수영장. 슬라이드와 튜브까지.</p></div></article>
    <article class="pcard"><img src="img/sled.jpg" alt="알록달록한 롤러 미끄럼틀에서 튜브를 타고 내려오는 아이" loading="lazy"><div class="tx"><span class="when">사계절</span><h3>사계절 튜브 썰매장</h3><p>롤러 미끄럼틀 위로 에어 튜브를 타고 쭉 내려와요. 눈이 없어도 OK.</p></div></article>
    <article class="pcard"><img src="img/rabbit-feed.jpg" alt="나무 토끼집 안의 흰색·검은색 토끼들" loading="lazy"><div class="tx"><span class="when">매일</span><h3>토끼 먹이주기</h3><p>토끼집의 아기 토끼에게 먹이를 직접 주는 시간.</p></div></article>
    <article class="pcard"><img src="img/airbounce.jpg" alt="잔디 위 대형 에어바운스 장애물 코스" loading="lazy"><div class="tx"><span class="when">봄~가을</span><h3>에어바운스</h3><p>잔디밭 위 커다란 장애물 코스에서 마음껏.</p></div></article>
@@ -546,7 +566,7 @@ dialog.pop .cta{justify-content:center}
  </div></div>
  <div class="band"><div class="wrap">
   <div class="grid" style="margin-top:20px">
-   <article class="pcard"><img src="img/pool.jpg" alt="슬라이드가 있는 수영장" loading="lazy"><div class="tx"><span class="when">6월 중순 주말 · 7~8월 매일</span><h3>수영장 · 슬라이드</h3><p>슬라이드와 튜브가 있는 야외 수영장. <a href="#kids">12세 이하 보호자 동반, 안전요원 없음</a>.</p></div></article>
+   <article class="pcard"><img src="img/pool.jpg" alt="슬라이드가 있는 수영장" loading="lazy"><div class="tx"><span class="when">6월 중순 주말 · 7~8월 매일</span><h3>에어바운스 수영장 · 슬라이드</h3><p>물 300톤 규모의 야외 에어바운스 수영장. 슬라이드와 튜브까지. <a href="#kids">12세 이하 보호자 동반, 안전요원 없음</a>.</p></div></article>
       <article class="pcard"><img src="img/sled.jpg" alt="롤러 미끄럼틀 튜브 썰매장" loading="lazy"><div class="tx"><span class="when">사계절</span><h3>사계절 튜브 썰매장</h3><p>롤러 방식 미끄럼틀에서 에어바운스 튜브를 타고 내려오는 썰매장. 눈 없이 사계절 즐겨요.</p></div></article>
    <article class="pcard"><img src="img/rabbit-feed.jpg" alt="나무 토끼집 안의 토끼들" loading="lazy"><div class="tx"><span class="when">매일</span><h3>토끼 먹이주기</h3><p>토끼장 너머 아기 토끼에게 먹이를 주며 가까워지는 시간.</p></div></article>
    <article class="pcard"><img src="img/airbounce.jpg" alt="잔디 위 에어바운스" loading="lazy"><div class="tx"><span class="when">봄~가을</span><h3>에어바운스</h3><p>잔디밭 위 장애물 코스와 돔에서 마음껏 뛰어요.</p></div></article>
@@ -565,6 +585,73 @@ dialog.pop .cta{justify-content:center}
    <thead><tr><th>메뉴</th><th style="text-align:right">가격</th></tr></thead>
    <tbody><tr><td>캐릭터컵 슬러시 (리필 2,000원)</td><td class="n">5,000원</td></tr><tr><td>일반 슬러시</td><td class="n">3,000원</td></tr><tr><td>커피 (HOT / ICE)</td><td class="n">3,000원</td></tr><tr><td>쌍화차 · 생강차 · 율무차 · 유자차 · 핫초코</td><td class="n">2,000원</td></tr><tr><td>미숫가루</td><td class="n">2,000원</td></tr><tr><td>라면 (멀티쿠커 조리)</td><td class="n">현장 안내</td></tr></tbody>
   </table></div>
+ </div></div>
+</section>
+
+
+<!-- 근처 놀거리 -->
+<section class="view" id="v-nearby">
+ <div class="band"><div class="wrap">
+  <h1>캠핑장 밖, 차로 30분 안의 관광지</h1>
+  <p class="lead" style="margin-top:12px">낚시터, 아이 체험, 숲과 계곡까지. 체크인 전이나 퇴실 후에 들르기 좋은 곳을 골랐어요. 운영 시간과 요금은 바뀔 수 있으니 출발 전에 꼭 확인해 주세요.</p>
+  <div class="pkg" id="fishing" style="margin-top:26px">
+   <span class="tag">2027년 1월 예약 오픈과 함께 공개</span>
+   <h2>아빠는 출조 중</h2>
+   <p class="lead" style="margin-top:8px">아빠는 찌를 보고, 엄마는 커피를 보고, 아이는 토끼를 봅니다.</p>
+   <ol>
+    <li>체크인하고 짐만 내리면 아빠는 가까운 제휴 낚시터로 출발해요.</li>
+    <li>엄마와 아이는 튜브 썰매장, 에어바운스, 토끼 먹이주기로 오후를 보내요.</li>
+    <li>해 질 녘 아빠가 돌아오면 아이가 '꼬마 낚시왕 미션북'에 오늘의 조과를 기록해요.</li>
+   </ol>
+   <p style="margin:18px 0 0"><a class="btn" href="#contact">패키지 오픈 알림 받기</a></p>
+  </div>
+  <div class="filters" role="group" aria-label="종류로 보기" id="nfilter"></div>
+  <div class="grid" id="nlist"></div>
+  <p class="note" style="margin-top:18px">거리는 캠핑장(마산머리길 28-36)에서 차로 가는 대략적인 시간이에요. 다른 업체 사진은 쓰지 않고, 지도 링크로 안내합니다.</p>
+ </div></div>
+</section>
+
+<!-- 단체·현장학습 -->
+<section class="view" id="v-group">
+ <div class="band"><div class="wrap">
+  <span class="badge">유치원 · 어린이집 · 초등 저학년</span>
+  <h1>버스에서 내리자마자 신나고, 돌아가는 버스에서 다 잠드는 하루</h1>
+  <p class="lead" style="margin-top:12px">토끼 마을, 사계절 튜브 썰매장, 실내놀이터, 트램펄린, 에어바운스가 한 울타리 안에 모여 있어요. 인솔 선생님이 아이들을 한눈에 볼 수 있고, 비가 와도 실내에서 이어서 놀 수 있어요.</p>
+ </div></div>
+ <div class="band sand"><div class="wrap">
+  <h2>현장학습 코스 예시 (2시간 30분)</h2>
+  <div class="scroll" style="margin-top:14px"><table style="max-width:860px">
+   <thead><tr><th>시간</th><th>활동</th><th>배우는 것</th></tr></thead>
+   <tbody>
+    <tr><td>10:00</td><td>토끼 마을 먹이주기 · 관찰</td><td>작은 동물 아끼기, 관찰 그림 그리기</td></tr>
+    <tr><td>10:40</td><td>사계절 튜브 썰매장</td><td>차례 지키기, 대근육 활동</td></tr>
+    <tr><td>11:20</td><td>트램펄린 · 에어바운스</td><td>신체 활동, 친구와 함께 놀기</td></tr>
+    <tr><td>12:00</td><td>실내놀이터 · 점심 도시락</td><td>비 오는 날에도 그대로 진행</td></tr>
+    <tr><td>여름</td><td>물 300톤 규모 야외 에어바운스 수영장</td><td>물놀이 안전 약속 (6월 중순 주말 · 7~8월 매일 운영)</td></tr>
+   </tbody></table></div>
+  <ul class="list" style="margin-top:14px">
+   <li>평일 오전 단체 이용을 받아요. 인원과 날짜에 맞춰 시간표를 조정해 드려요.</li>
+   <li>안전 안내문과 가정통신문 양식을 미리 보내 드려요.</li>
+   <li>요금은 인원과 계절에 따라 안내해 드려요.</li>
+  </ul>
+ </div></div>
+ <div class="band"><div class="wrap g2" style="align-items:start">
+  <div>
+   <h2>단체 이용 문의</h2>
+   <p class="lead">원 이름과 예상 인원, 희망 날짜를 남겨 주시면 시간표와 요금을 보내 드려요.</p>
+   <ul class="hours" style="margin-top:18px"><li><b>전화</b><span><a href="tel:01065579600">010-6557-9600</a><br><span class="note">상담 09:00 ~ 18:00</span></span></li></ul>
+  </div>
+  <form name="group" method="POST" data-kind="단체 문의">
+   <input type="hidden" name="구분" value="단체·현장학습 문의">
+   <label>기관 이름<input name="org" required></label>
+   <label>담당자 이름<input name="name" required autocomplete="name"></label>
+   <label>연락처<input name="phone" type="tel" required autocomplete="tel" placeholder="010-0000-0000"></label>
+   <label>희망 날짜 · 예상 인원<input name="when" placeholder="예: 5월 둘째 주, 원아 35명 · 교사 4명"></label>
+   <label>남기실 말씀<textarea name="message" rows="3"></textarea></label>
+   <label class="agree"><input type="checkbox" name="agree" value="동의" required>문의 답변을 위해 이름·연락처를 수집하며, 답변이 끝나면 지체 없이 파기합니다. 이에 동의합니다. (필수)</label>
+   <button class="btn" type="submit">단체 문의 남기기</button>
+   <div class="ok" role="status"></div>
+  </form>
  </div></div>
 </section>
 
@@ -616,7 +703,7 @@ dialog.pop .cta{justify-content:center}
    <input type="hidden" name="구분" value="문의">
    <label>이름<input name="name" required autocomplete="name"></label>
    <label>연락처<input name="phone" type="tel" required autocomplete="tel" placeholder="010-0000-0000"></label>
-   <label>문의 종류<select name="type"><option>캠핑 예약</option><option>장박 문의</option><option>우주선 글램핑 대기명단</option><option>게르 글램핑 대기명단</option><option>취소·변경</option><option>기타</option></select></label>
+   <label>문의 종류<select name="type"><option>캠핑 예약</option><option>장박 문의</option><option>우주선 글램핑 대기명단</option><option>게르 글램핑 대기명단</option><option>단체·현장학습</option><option>취소·변경</option><option>기타</option></select></label>
    <label>희망 날짜 · 인원<input name="when" placeholder="예: 1월 17일 1박, 성인 2 아이 2"></label>
    <label>남기실 말씀<textarea name="message" rows="4"></textarea></label>
    <label class="agree"><input type="checkbox" name="agree" value="동의" required>문의 답변을 위해 이름·연락처를 수집하며, 답변이 끝나면 지체 없이 파기합니다. 이에 동의합니다. (필수)</label>
@@ -686,14 +773,15 @@ for(const c of document.querySelectorAll('.camfit')){
  /* camfitUrl 이 있으면 온라인 예약으로, 비어 있으면 '예약 문의' 폼(#contact)으로 연결 */
  if(SITE.camfitUrl){c.href=SITE.camfitUrl;c.target='_blank';c.rel='noopener';c.textContent='캠핑, 글램핑 예약'}
 }
-const views=['home','camping','glamping','play','guide','contact'];
-const titles={home:'',camping:'사이트·요금',glamping:'우주선 글램핑',play:'놀이시설',guide:'이용 안내',contact:'예약·문의'};
+const views=['home','camping','glamping','play','nearby','group','guide','contact'];
+const titles={home:'',camping:'사이트·요금',glamping:'우주선 글램핑',play:'놀이시설',nearby:'근처 관광지',group:'단체·현장학습',guide:'이용 안내',contact:'예약·문의'};
 function show(){
  let h=(location.hash||'#home').slice(1);let jump=null;
  if(h==='waitlist'){h='glamping';jump='waitlist'}
  if(h==='ger'){h='glamping';jump='ger'}
  if(h==='refund'){h='camping';jump='refund-info';document.getElementById('refund-info').open=true}
  if(h==='kids'){h='play';jump='kids'}
+ if(h==='fishing'){h='nearby';jump='fishing'}
  if(h==='daypass'){h='play';jump='daypass'}
  const v=views.includes(h)?h:'home';
  for(const id of views){document.getElementById('v-'+id).classList.toggle('on',id===v)}
@@ -706,6 +794,26 @@ addEventListener('hashchange',show);show();
 const gal=document.getElementById('gal');
 for(const b of document.querySelectorAll('.galnav button'))b.addEventListener('click',()=>gal.scrollBy({left:(+b.dataset.d)*gal.clientWidth*.8,behavior:'smooth'}));
 gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight')gal.scrollBy({left:gal.clientWidth*.8});if(e.key==='ArrowLeft')gal.scrollBy({left:-gal.clientWidth*.8})});gal.tabIndex=0;
+
+/* 근처 놀거리: 이 목록만 고치면 화면이 바뀝니다 */
+const NEARBY=[
+ {cat:'fish',name:'대명낚시터',area:'단월면 소부록길 35',dist:'약 5~10분',season:'사계절 · 24시간',desc:'메기·향어 잡이터. 겨울엔 하우스 낚시, 봄부터 장어.',tip:'아빠는 출조 중 패키지 제휴 예정',q:'양평 대명낚시터'},
+ {cat:'fish',name:'백동낚시터',area:'단월면 백동길 269-19',dist:'약 15분',season:'사계절',desc:'붕어·향어·메기·잉어를 노리는 저수지 낚시터.',q:'양평 백동낚시터'},
+ {cat:'fish',name:'양평빙송어축제 (수미마을)',area:'단월면 봉상리 곱다니길 55-2',dist:'약 15~20분',season:'2026.12.5 ~ 2027.3.7 · 10~17시',desc:'실내 돔 송어 맨손잡기, 빙어 뜰채, 눈썰매, 만들기 체험.',tip:'겨울엔 온 가족 낚시 체험으로 좋아요',q:'양평 수미마을'},
+ {cat:'kid',name:'민물고기생태학습관',area:'용문면 상광길 23-2',dist:'약 20~25분',season:'화~일 10~17시 · 월 휴관',desc:'민물고기 70여 종과 철갑상어, 터치 풀, 먹이주기 체험. 무료.',tip:'아빠가 잡을 물고기 미리 보기',q:'경기도 민물고기생태학습관'},
+ {cat:'nature',name:'국립 산음자연휴양림',area:'단월면 고북길 347',dist:'약 20분',season:'일일개장 9~18시',desc:'숲길 산책과 계곡. 퇴실 후 한나절 코스.',q:'국립 산음자연휴양림'}
+];
+const NCAT={fish:'낚시터',kid:'아이 체험',nature:'숲·계곡'};
+const NICON={"fish": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 12c3-5 9-6 13-3l5-3v12l-5-3c-4 3-10 2-13-3z\"/><circle cx=\"8\" cy=\"11\" r=\"1\" fill=\"currentColor\"/></svg>", "kid": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z\"/></svg>", "nature": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3l6 9h-4l4 6H6l4-6H6z\"/><path d=\"M12 18v3\"/></svg>"};
+(function(){
+ const box=document.getElementById('nlist'),fl=document.getElementById('nfilter');if(!box)return;
+ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ function draw(c){box.innerHTML=NEARBY.filter(p=>!c||p.cat===c).map(p=>'<article class="ncard"><span class="ic '+p.cat+'" aria-hidden="true">'+NICON[p.cat]+'</span><h3>'+esc(p.name)+'</h3><p class="meta"><b>'+esc(NCAT[p.cat])+'</b> · 차로 '+esc(p.dist)+' · '+esc(p.season)+'</p><p>'+esc(p.desc)+'</p>'+(p.tip?'<p class="tip">'+esc(p.tip)+'</p>':'')+'<p class="meta">'+esc(p.area)+'</p><div class="links"><a href="https://map.naver.com/p/search/'+encodeURIComponent(p.q)+'" target="_blank" rel="noopener">네이버 지도</a><a href="https://map.kakao.com/?q='+encodeURIComponent(p.q)+'" target="_blank" rel="noopener">카카오맵</a></div></article>').join('');
+  for(const b of fl.children)b.setAttribute('aria-pressed',b.dataset.c===(c||''))}
+ fl.innerHTML=[['','전체']].concat(Object.entries(NCAT)).map(([k,v])=>'<button type="button" data-c="'+k+'">'+v+'</button>').join('');
+ fl.addEventListener('click',e=>{const b=e.target.closest('button');if(b)draw(b.dataset.c)});
+ draw('');
+})();
 for(const f of document.querySelectorAll('form')){
  f.addEventListener('submit',async e=>{
   e.preventDefault();const ok=f.querySelector('.ok');const fd=new FormData(f);fd.append('_subject','[세렌디피아] '+fd.get('구분')+' - '+(fd.get('name')||''));

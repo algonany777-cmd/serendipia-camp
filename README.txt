@@ -54,3 +54,9 @@ img 폴더 안의 같은 이름 파일을 새 사진으로 덮어쓰세요.
 4. 도메인: CNAME 파일에 serendipia-camp.com 이 들어 있어요. 도메인 DNS 는
    A 레코드(@) 185.199.108.153 / 185.199.109.153 / 185.199.110.153 / 185.199.111.153,
    CNAME 레코드(www) 본인GitHub아이디.github.io 로 설정하고, Settings → Pages 에서 "Enforce HTTPS" 를 켭니다.
+
+[근처 관광지 목록 고치기]
+index.html 에서 Ctrl+F 로 "const NEARBY" 를 찾으세요. 장소마다 { } 한 줄입니다.
+  cat: 'fish'(낚시터) / 'kid'(아이 체험) / 'nature'(숲·계곡)
+  name(이름) area(주소) dist(차로 걸리는 시간) season(운영) desc(설명) tip(한 줄 팁, 없어도 됨) q(지도 검색어)
+줄을 복사해 붙여 넣고 내용만 바꾸면 카드가 하나 늘어납니다. 종류를 늘리려면 바로 아래 NCAT 에 추가하세요.
