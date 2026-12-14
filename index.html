@@ -9,149 +9,233 @@
 <meta property="og:description" content="양평 단월면 가족 캠핑장. 2027년 1월 새 단장 오픈, 우주선 글램핑·게르 글램핑 오픈 예정.">
 <meta property="og:image" content="img/pool.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: 다정하고 신나는 가족 나들이, 정보는 정확하고 정돈되게
-   IDEA: 아이의 하루를 따라 걷는 놀이 캠핑장 앨범
-   PICTURE: 큰 수영장 사진 히어로, 시설마다 실제 사진 카드, 밤하늘 톤의 우주선 글램핑
-   COLOUR and TYPE: 숲 초록 주색, 모래빛 보조, 토마토 포인트, 글램핑은 남색 밤하늘 / Jua + Noto Sans KR
-   LAYOUT: 상단 메뉴, 해시로 바뀌는 7개 화면, 모든 화면 끝에 전화 예약 */
-:root{color-scheme:light dark;
---bg:light-dark(#fbf6ea,#13201a);--ink:light-dark(#1d2a20,#eef1e8);--soft:light-dark(#4f5e52,#b8c4b6);
---forest:light-dark(#1f5a3a,#2f7a50);--deep:light-dark(#163f29,#0c1811);--sand:light-dark(#f1e2bf,#1f3026);
---card:light-dark(#ffffff,#1b2c22);--tomato:#e2492f;--sun:#ffc93c;--line:light-dark(#e4d9bd,#2c4234);--accent:light-dark(#c63b22,#ff7a5f);
---night:#141a3a;--night2:#232b5e;--star:#cfe3ff}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* DESIGN: Airbnb 디자인 시스템 구조(흰 바탕, 사진 우선 카드, 둥근 모서리, 절제된 굵기, 한 가지 강조색)
+   + 우주선 글램핑 구역만 SpaceX 구조(검은 바탕, 풀스크린 사진, 큰 헤드라인, 테두리 버튼).
+   색상은 세렌디피아 브랜드 그대로: 숲 초록(보조), 토마토(예약·주요 버튼), 햇살 노랑(배지), 모래빛(구역 배경). */
+:root{color-scheme:light;
+--bg:#ffffff;--ink:#222222;--body:#3f3f3f;--soft:#6a6a6a;--muted:#929292;
+--line:#dddddd;--line2:#ebebeb;--card:#ffffff;--wash:#f7f7f7;
+--forest:#1f5a3a;--deep:#163f29;--sand:#faf5ea;--sandline:#efe4c9;
+--tomato:#e2492f;--tomato2:#c93a21;--sun:#ffc93c;--accent:#c63b22;
+--night:#000000;--night2:#0a0a0a;--nline:#3a3a3f;--nsoft:#c9ccd6;
+--r-sm:8px;--r-md:14px;--r-lg:20px;--r-xl:32px;
+--shadow:0 0 0 1px rgba(0,0,0,.02),0 2px 6px rgba(0,0,0,.04),0 4px 8px rgba(0,0,0,.1);
+--shadow-lg:0 6px 20px rgba(0,0,0,.12)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;word-break:keep-all;overflow-wrap:break-word;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;line-height:1.12;text-wrap:balance;margin:0}
-h1{font-size:clamp(34px,5.6vw,60px)}h2{font-size:clamp(26px,3.6vw,38px);margin-bottom:14px}h3{font-size:22px;margin-bottom:6px}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;word-break:keep-all;overflow-wrap:break-word;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",-apple-system,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:700;line-height:1.25;text-wrap:balance;margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(26px,4.2vw,40px)}
+h2{font-size:clamp(22px,2.8vw,28px);margin-bottom:10px}
+h3{font-size:18px;font-weight:700;margin-bottom:4px;letter-spacing:-.01em}
 p{margin:0 0 12px}a{color:inherit}
-.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
-.lead{font-size:clamp(17px,1.8vw,19px);color:var(--soft);max-width:40em}
-header.top{position:sticky;top:0;z-index:10;background:var(--deep);color:#fff}
-.top .wrap{display:flex;align-items:center;gap:12px 20px;padding:10px max(5vw,16px);flex-wrap:wrap}
-.logo{font-family:Jua;font-size:22px;text-decoration:none;line-height:1.1;margin-right:auto}
-.logo small{display:block;font:500 12px "Noto Sans KR";opacity:.75}
-nav.menu{display:flex;gap:4px 16px;flex-wrap:wrap;font-size:15px}
-nav.menu a{text-decoration:none;padding:6px 2px;border-bottom:2px solid transparent}
-nav.menu a[aria-current=page]{border-color:var(--sun)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 22px;border-radius:999px;
- background:var(--tomato);color:#fff;font-weight:700;text-decoration:none;border:0;font-size:16px;cursor:pointer;font-family:inherit}
-.btn.line{background:transparent;border:2px solid currentColor;color:inherit}
-.btn.sm{min-height:40px;padding:0 16px;font-size:15px}
-:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
-.cta{display:flex;gap:10px;flex-wrap:wrap}
-.hero{position:relative;color:#fff;min-height:min(78vh,640px);display:flex;align-items:flex-end;background:#1f5a3a center/cover no-repeat}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,30,18,.15) 0%,rgba(10,30,18,.35) 45%,rgba(10,30,18,.85) 100%)}
-.hero .wrap{position:relative;width:100%;padding:clamp(40px,6vw,72px) max(5vw,16px)}
-.badge{display:inline-block;background:var(--sun);color:#3a2a00;font-weight:700;font-size:14px;padding:4px 12px;border-radius:999px;margin-bottom:14px}
-.hero p{font-size:clamp(17px,2vw,20px);max-width:34em;margin:14px 0 22px}
-.strip{background:var(--deep);color:#fff}
-.strip ul{list-style:none;margin:0 auto;padding:14px max(5vw,16px);display:flex;flex-wrap:wrap;gap:6px 26px;justify-content:center;max-width:1240px;font-weight:500}
-.strip li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--sun);margin-right:8px;vertical-align:middle}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
-.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px;align-items:center}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
-.card p{color:var(--soft);margin:0}
-.pcard{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
-.pcard img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:var(--sand)}
-.pcard .tx{padding:16px 18px 20px}.pcard p{color:var(--soft);margin:0}
-.pcard .when{display:inline-block;font-size:13px;font-weight:700;color:var(--forest);margin-bottom:4px}
-.photo{width:100%;border-radius:20px;display:block;aspect-ratio:16/10;object-fit:cover;background:var(--sand)}
-figure{margin:0}figcaption{font-size:13px;color:var(--soft);margin-top:6px}
-.stay{display:flex;flex-direction:column;gap:8px}.stay .btn{align-self:flex-start;margin-top:8px}
-.price{font-family:Jua;font-size:28px;color:var(--accent);white-space:nowrap}
-.price small{font:500 15px "Noto Sans KR";color:var(--soft)}
-.tag{align-self:flex-start;font-size:13px;font-weight:700;background:var(--sun);color:#3a2a00;padding:3px 10px;border-radius:999px}
+.band{padding:clamp(40px,6vw,64px) max(4.5vw,16px)}
+.wrap{max-width:1200px;margin:0 auto}
+.lead{font-size:clamp(16px,1.6vw,17px);color:var(--soft);max-width:42em}
+.note{font-size:14px;color:var(--soft)}
 .sand{background:var(--sand)}
-.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
-.gal figure{flex:0 0 min(78%,380px);scroll-snap-align:start}
-.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;display:block}
-.galnav{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
-.galnav button{width:44px;height:44px;border-radius:50%;border:2px solid var(--forest);background:transparent;color:var(--forest);font-size:20px;cursor:pointer}
-table{width:100%;border-collapse:collapse;background:var(--card);border-radius:16px;overflow:hidden;font-size:15px}
-th,td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-th{background:var(--forest);color:#fff;font-weight:500}
+
+/* 상단 메뉴: 흰 바탕 + 얇은 선, 메뉴는 밑줄 탭 */
+header.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line2)}
+.top .wrap{display:flex;align-items:center;gap:8px 24px;padding:0 max(4.5vw,16px);min-height:72px;flex-wrap:wrap}
+.logo{font-family:Jua,"Noto Sans KR",sans-serif;font-size:22px;text-decoration:none;line-height:1.05;margin-right:auto;color:var(--forest)}
+.logo small{display:block;font:500 11px "Noto Sans KR";color:var(--soft);letter-spacing:.04em}
+nav.menu{display:flex;gap:2px 22px;flex-wrap:wrap;font-size:15px;font-weight:500}
+nav.menu a{text-decoration:none;padding:24px 0 22px;border-bottom:2px solid transparent;color:var(--soft);transition:color .15s}
+nav.menu a:hover{color:var(--ink)}
+nav.menu a[aria-current=page]{color:var(--ink);border-color:var(--ink);font-weight:700}
+nav.menu .soon{font-size:10px;font-weight:700;background:var(--ink);color:#fff;border-radius:999px;padding:1px 6px;margin-left:4px;vertical-align:2px}
+
+/* 버튼: 토마토 하나만 강조, 8px 둥근 모서리, 48px 높이 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 24px;border-radius:var(--r-sm);
+ background:var(--tomato);color:#fff;font-weight:700;text-decoration:none;border:0;font-size:16px;cursor:pointer;font-family:inherit;transition:background .15s,transform .1s}
+.btn:hover{background:var(--tomato2)}.btn:active{transform:scale(.98)}
+.btn.line{background:#fff;border:1px solid var(--ink);color:var(--ink)}
+.btn.line:hover{background:var(--wash)}
+.btn.sm{min-height:40px;padding:0 16px;font-size:14px}
+.top .btn{border-radius:999px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.badge{display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--ink);font-weight:700;font-size:13px;padding:5px 12px;border-radius:999px;margin-bottom:14px;box-shadow:var(--shadow)}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--tomato)}
+.tag{align-self:flex-start;font-size:12px;font-weight:700;background:var(--sun);color:#3a2a00;padding:3px 10px;border-radius:999px}
+
+/* 첫 화면: 둥근 사진 카드 */
+.hero{position:relative;color:#fff;min-height:min(72vh,600px);display:flex;align-items:flex-end;background:#1f5a3a center/cover no-repeat;
+ margin:16px max(4.5vw,16px) 0;border-radius:var(--r-lg);overflow:hidden;max-width:1200px}
+@media(min-width:1290px){.hero{margin-left:auto;margin-right:auto}}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.25) 55%,rgba(0,0,0,.72) 100%)}
+.hero .wrap{position:relative;width:100%;padding:clamp(28px,5vw,56px)}
+.hero h1{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;font-size:clamp(34px,5.4vw,58px);line-height:1.12;letter-spacing:0}
+.hero p{font-size:clamp(16px,1.8vw,19px);max-width:34em;margin:14px 0 22px;color:rgba(255,255,255,.92)}
+.hero .btn.line{background:rgba(255,255,255,.12);border-color:#fff;color:#fff;backdrop-filter:blur(6px)}
+.hero .btn.line:hover{background:rgba(255,255,255,.22)}
+
+/* 특징 줄: 카테고리 칩 */
+.strip{border-bottom:1px solid var(--line2)}
+.strip ul{list-style:none;margin:0 auto;padding:18px max(4.5vw,16px);display:flex;gap:8px;max-width:1290px;overflow-x:auto;scrollbar-width:none;font-size:14px;font-weight:500}
+.strip ul::-webkit-scrollbar{display:none}
+.strip li{flex:none;border:1px solid var(--line);border-radius:999px;padding:8px 16px;color:var(--ink);background:#fff}
+.strip li::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--forest);margin-right:8px;vertical-align:middle}
+
+/* 그리드와 카드 */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:28px 22px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:28px;align-items:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:24px}
+.card p{color:var(--soft);margin:0}
+.stay{display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow-lg);border-color:var(--line2)}
+.stay .btn{align-self:stretch;margin-top:10px}
+.price{font-size:26px;font-weight:700;color:var(--ink);white-space:nowrap;letter-spacing:-.02em}
+.price small{font-size:15px;font-weight:400;color:var(--soft)}
+
+/* 사진 카드: 사진이 주인공, 배지는 사진 위에 */
+.pcard{position:relative;display:flex;flex-direction:column;background:transparent}
+.pcard img{width:100%;aspect-ratio:20/19;object-fit:cover;display:block;background:var(--wash);border-radius:var(--r-md);transition:transform .3s}
+@media(hover:hover){.pcard:hover img{transform:scale(1.02)}}
+.pcard .tx{padding:12px 2px 0}
+.pcard h3{font-size:16px;margin-bottom:2px}
+.pcard p{color:var(--soft);margin:0;font-size:15px}
+.pcard .when{position:absolute;top:12px;left:12px;font-size:12px;font-weight:700;color:var(--ink);background:#fff;border-radius:999px;padding:5px 11px;box-shadow:var(--shadow);max-width:calc(100% - 24px)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px;padding:0;list-style:none}
+.chips li{font-size:12px;font-weight:500;background:var(--wash);color:var(--body);border-radius:999px;padding:3px 10px}
+.zprice{font-weight:700;color:var(--ink);margin:0 0 4px;font-size:15px}
+.photo{width:100%;border-radius:var(--r-lg);display:block;aspect-ratio:16/10;object-fit:cover;background:var(--wash)}
+figure{margin:0}figcaption{font-size:13px;color:var(--soft);margin-top:8px}
+
+/* 가로 넘김 갤러리 */
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal figure{flex:0 0 min(80%,360px);scroll-snap-align:start}
+.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r-md);display:block}
+.galnav{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+.galnav button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:18px;cursor:pointer;box-shadow:var(--shadow)}
+.galnav button:hover{transform:scale(1.05)}
+
+/* 표: 얇은 선, 채우지 않은 머리줄 */
+table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;font-size:15px}
+th,td{padding:14px 16px;border-bottom:1px solid var(--line2);text-align:left;vertical-align:top}
+th{background:var(--wash);color:var(--ink);font-weight:700;font-size:14px}
 td.n{text-align:right;white-space:nowrap;font-weight:700}
 tr:last-child td{border-bottom:0}
 .scroll{overflow-x:auto}
-.list{margin:0;padding-left:1.2em}.list li{margin:4px 0}
-.hours{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.hours li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
-.hours b{font-family:Jua;font-weight:400;font-size:19px;color:var(--forest)}
-.note{font-size:14px;color:var(--soft)}
-form{display:grid;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;color:var(--ink)}
-label{display:grid;gap:4px;font-weight:500;font-size:15px}
-input,select,textarea{font:16px "Noto Sans KR",sans-serif;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
-.ok{display:none;background:var(--sand);border-radius:12px;padding:12px 14px;font-weight:500}.ok.show{display:block}
-/* 우주선 글램핑 */
-.space{background:radial-gradient(1200px 500px at 80% -10%,var(--night2),var(--night));color:#fff;position:relative;overflow:hidden}
-.space::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.7;
- background-image:radial-gradient(1.5px 1.5px at 12% 20%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 30% 70%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 55% 15%,var(--star) 50%,transparent 51%),radial-gradient(1px 1px at 70% 55%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 88% 30%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 45% 40%,var(--star) 50%,transparent 51%),radial-gradient(1.5px 1.5px at 20% 88%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 92% 82%,#fff 50%,transparent 51%)}
-.space .wrap{position:relative}
-.space .lead{color:#d6dcf5}
-.space .photo{box-shadow:0 20px 60px rgba(0,0,0,.45)}
-.space .card{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16);color:#fff}
-.space .card p{color:#d6dcf5}
-.space figcaption{color:#aab3d8}
-.mission{counter-reset:m;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
-.mission li{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:16px}
-.mission li::before{counter-increment:m;content:"미션 " counter(m);display:block;font-family:Jua;color:var(--sun);font-size:18px;margin-bottom:4px}
-.last{background:var(--tomato);color:#fff;text-align:center}
-.last p{margin:6px 0 20px}.last .cta{justify-content:center}
-.last .btn{background:#fff;color:var(--tomato)}.last .btn.line{background:transparent;color:#fff}
-footer{background:var(--deep);color:#cdd8cb;font-size:14px}
-footer .wrap{display:grid;gap:8px}footer .row{display:flex;flex-wrap:wrap;gap:4px 22px}
-footer a{color:#fff;text-decoration:underline}
-.mascot{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
-.mascot img{width:100%;border-radius:24px;display:block;box-shadow:0 14px 40px rgba(0,0,0,.18)}
-@media(max-width:900px){.mascot{grid-template-columns:minmax(0,1fr)}}
-.view{display:none}.view.on{display:block}
-[id]{scroll-margin-top:90px}
-.notice{background:var(--sun);color:#3a2a00;text-align:center;font-weight:700;font-size:15px;padding:8px 16px}
-.notice a{color:inherit}
-nav.menu .soon{font-size:11px;font-weight:700;background:var(--sun);color:#3a2a00;border-radius:999px;padding:1px 6px;margin-left:4px;vertical-align:2px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px;padding:0;list-style:none}
-.chips li{font-size:13px;font-weight:500;background:var(--sand);color:var(--ink);border-radius:999px;padding:2px 10px}
-.zprice{font-weight:700;color:var(--accent);margin:0 0 6px}
-.checks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
-.checks li{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
-.checks .ic{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:18px;color:#fff;background:var(--forest)}
-.checks .no .ic{background:var(--tomato)}
-.checks b{display:block;font-family:Jua;font-weight:400;font-size:19px}
+.list{margin:0;padding-left:1.2em;color:var(--body)}.list li{margin:6px 0}
+
+/* 정보 행: 편의시설 목록처럼 구분선으로 */
+.hours{list-style:none;margin:0;padding:0;display:grid}
+.hours li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line2)}
+.hours li:first-child{border-top:1px solid var(--line2)}
+.hours b{font-weight:700;font-size:16px;color:var(--ink)}
+.hours span{color:var(--body)}
+
+.checks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.checks li{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:var(--r-md);padding:18px}
+.checks .ic{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:18px;color:var(--ink);background:var(--wash)}
+.checks .no .ic{background:#fff1ed;color:var(--accent)}
+.checks b{display:block;font-weight:700;font-size:16px;margin-bottom:2px}
 .checks span.d{font-size:14px;color:var(--soft)}
-.ex{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-width:720px}
-.ex li{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
-.ex li b{color:var(--accent);white-space:nowrap}
-.warn{border:2px solid var(--tomato);background:light-dark(#fff1ed,#3a1d17);border-radius:18px;padding:18px 20px}
+.ex{list-style:none;margin:0;padding:0;display:grid;max-width:720px;border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden}
+.ex li{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;background:#fff;padding:14px 18px;border-bottom:1px solid var(--line2)}
+.ex li:last-child{border-bottom:0}
+.ex li b{color:var(--ink);white-space:nowrap}
+.warn{border:1px solid #f3c3b8;background:#fff6f3;border-radius:var(--r-md);padding:20px 22px}
 .warn h3{color:var(--accent)}
 .warn ul{margin:6px 0 0;padding-left:1.2em}
-details.acc{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-top:28px}
-details.acc summary{cursor:pointer;padding:16px 20px;font-family:Jua;font-size:22px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+details.acc{background:#fff;border:1px solid var(--line);border-radius:var(--r-md);margin-top:32px}
+details.acc summary{cursor:pointer;padding:18px 22px;font-weight:700;font-size:17px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
 details.acc summary::-webkit-details-marker{display:none}
-details.acc summary::after{content:"+";font-size:26px;color:var(--forest)}
-details.acc[open] summary::after{content:"−"}
-details.acc .in{padding:0 20px 20px}
-.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.fgrid img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;display:block;background:var(--sand)}
-.agree{display:flex;gap:8px;align-items:flex-start;font-weight:400;font-size:14px;color:var(--soft)}
-dialog.pop{border:0;border-radius:20px;padding:26px 24px;max-width:min(360px,90vw);background:var(--card);color:var(--ink);text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.35)}
-dialog.pop::backdrop{background:rgba(0,0,0,.45)}
+details.acc summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg);transition:transform .2s;margin-right:4px}
+details.acc[open] summary::after{transform:rotate(-135deg)}
+details.acc .in{padding:0 22px 22px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.fgrid img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r-md);display:block;background:var(--wash)}
+
+/* 폼: 예약 카드처럼 */
+form{display:grid;gap:14px;background:#fff;border:1px solid var(--line2);border-radius:var(--r-md);padding:24px;color:var(--ink);box-shadow:var(--shadow-lg)}
+label{display:grid;gap:6px;font-weight:600;font-size:14px}
+input,select,textarea{font:16px "Noto Sans KR",sans-serif;padding:14px 12px;border-radius:var(--r-sm);border:1px solid #b0b0b0;background:#fff;color:var(--ink);min-height:52px;width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.agree{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:13px;color:var(--soft)}
+.agree input{min-height:auto;width:20px;height:20px;margin-top:1px;flex:none;accent-color:var(--tomato)}
+form .btn{width:100%}
+.ok{display:none;background:#eef6f0;color:var(--forest);border-radius:var(--r-sm);padding:12px 14px;font-weight:500}.ok.show{display:block}
+
+/* 마스코트 */
+.mascot{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.mascot img{width:100%;border-radius:var(--r-lg);display:block;box-shadow:var(--shadow-lg)}
+@media(max-width:900px){.mascot{grid-template-columns:minmax(0,1fr)}}
+
+/* ===== 우주선 글램핑: 검은 바탕, 풀스크린 사진, 큰 헤드라인 ===== */
+.space{background:var(--night);color:#fff;position:relative}
+.space+.space{border-top:1px solid #151515}
+.space h1,.space h2{font-weight:700;letter-spacing:.01em;line-height:1.1}
+.space h2{font-size:clamp(28px,4.4vw,48px);margin-bottom:16px}
+.space h3{font-size:18px}
+.space .lead{color:var(--nsoft)}
+.space .note{color:#9a9ea8}
+.space .badge{background:transparent;color:#fff;box-shadow:none;border:1px solid rgba(255,255,255,.5);font-size:12px;letter-spacing:.14em;padding:6px 14px}
+.space .badge::before{background:#fff}
+.space .btn{background:transparent;border:1px solid #fff;color:#fff;border-radius:var(--r-xl);letter-spacing:.06em;padding:0 30px}
+.space .btn:hover{background:#fff;color:#000}
+.space .photo{border-radius:4px}
+.space figcaption{color:#9a9ea8;font-size:12px;letter-spacing:.06em}
+.space .card{background:var(--night2);border:1px solid var(--nline);border-radius:4px;color:#fff;padding:26px}
+.space .card p{color:var(--nsoft)}
+.space .warn{background:var(--night2);border:1px solid var(--nline);color:var(--nsoft);border-radius:4px}
+.space .warn b{color:#fff}
+.space .fgrid img{border-radius:4px}
+.space a{color:#fff}
+.sp-hero{position:relative;min-height:min(92vh,820px);display:flex;align-items:flex-end;background:#000 center/cover no-repeat;padding:0}
+.sp-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,.25) 55%,rgba(0,0,0,.9) 100%)}
+.sp-hero .wrap{position:relative;width:100%;padding:clamp(48px,8vw,96px) max(4.5vw,16px)}
+.sp-hero h1,.sp-hero h2{font-size:clamp(38px,7vw,80px);line-height:1.02;margin-bottom:18px;max-width:14em}
+.sp-hero .lead{font-size:clamp(16px,1.8vw,19px);color:#e8e9ee;max-width:36em}
+.sp-hero .cap{position:absolute;top:18px;right:max(4.5vw,16px);font-size:11px;letter-spacing:.14em;color:rgba(255,255,255,.75);margin:0}
+.mission{counter-reset:m;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;border-top:1px solid var(--nline)}
+.mission li{padding:22px 20px 22px 0;border-bottom:1px solid var(--nline);font-size:17px;color:#fff}
+.mission li::before{counter-increment:m;content:"MISSION 0" counter(m);display:block;font-size:12px;letter-spacing:.18em;color:var(--sun);margin-bottom:8px;font-weight:700}
+
+/* 마무리·푸터: 밝은 바탕 */
+footer{background:var(--wash);color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
+footer .wrap{display:grid;gap:8px}footer .row{display:flex;flex-wrap:wrap;gap:4px 22px}
+footer a{color:var(--ink);text-decoration:underline}
+footer strong{color:var(--ink)}
+.notice{background:var(--forest);color:#fff;text-align:center;font-weight:500;font-size:14px;padding:9px 16px}
+.notice a{color:#fff;font-weight:700}
+dialog.pop{border:0;border-radius:var(--r-lg);padding:28px 24px;max-width:min(360px,90vw);background:#fff;color:var(--ink);text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog.pop::backdrop{background:rgba(0,0,0,.5)}
 dialog.pop h3{margin-bottom:8px}dialog.pop p{color:var(--soft);margin:0 0 18px}
 dialog.pop .cta{justify-content:center}
+.pop .num{font-size:28px;font-weight:700;color:var(--ink)}
 .mobile-only{display:none}@media(pointer:coarse){.mobile-only{display:inline-flex}}
-.agree input{min-height:auto;width:20px;height:20px;margin-top:2px;flex:none}
+.view{display:none}.view.on{display:block}
+[id]{scroll-margin-top:90px}
+
+/* 하단 고정 '예약 문의' 바: 휴대폰에서만 */
 .callbar{display:none}
-@media(max-width:700px){
- nav.menu{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px}nav.menu a{flex:none}
+@media(max-width:760px){
+ .top .wrap{min-height:0;padding-top:12px;gap:0 12px}
+ .logo{margin-bottom:2px}
+ nav.menu{order:3;width:calc(100% + 32px);margin:0 -16px;padding:0 16px;overflow-x:auto;flex-wrap:nowrap;gap:22px;scrollbar-width:none}
+ nav.menu::-webkit-scrollbar{display:none}
+ nav.menu a{flex:none;padding:12px 0 10px}
  .top .btn{display:none}
- .callbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--deep)}
- .callbar .btn{flex:1}body{padding-bottom:70px}
+ .callbar{display:flex;align-items:center;gap:12px;position:fixed;left:0;right:0;bottom:0;z-index:20;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}
+ .callbar .cb-tx{flex:1;font-size:13px;color:var(--soft);line-height:1.35}
+ .callbar .cb-tx b{display:block;color:var(--ink);font-size:15px}
+ .callbar .btn{flex:none;min-width:132px}
+ body{padding-bottom:84px}
  .hours li{grid-template-columns:minmax(0,1fr);gap:2px}
- table{font-size:14px}th,td{padding:10px}
- .hero{min-height:520px}
+ table{font-size:14px}th,td{padding:12px}
+ .hero{min-height:500px;margin-top:12px}
+ .grid{grid-template-columns:minmax(0,1fr);gap:28px}
+ .g2{grid-template-columns:minmax(0,1fr)}
+ .sp-hero{min-height:88vh}
+ .pcard img{aspect-ratio:5/4}
+ .band{padding-top:40px;padding-bottom:40px}
 }
+@media(min-width:761px) and (max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -160,7 +244,7 @@ dialog.pop .cta{justify-content:center}
  <nav class="menu" aria-label="주 메뉴">
   <a href="#camping">사이트·요금</a><a href="#glamping">우주선 글램핑<span class="soon">2027 봄</span></a><a href="#ger">게르 글램핑<span class="soon">오픈 예정</span></a><a href="#play">놀이시설</a><a href="#guide">이용 안내</a><a href="#contact">예약·문의</a>
  </nav>
- <a class="btn sm camfit" href="#">캠핑, 글램핑 예약</a>
+ <a class="btn sm camfit" href="#contact">예약 문의</a>
 </div></header>
 <div class="notice">2027년 1월 오픈 · 1월부터 예약 접수 · 예약은 전화로 <a href="tel:01065579600">010-6557-9600</a></div>
 
@@ -187,15 +271,15 @@ dialog.pop .cta{justify-content:center}
   <div class="cta" style="margin-top:20px"><a class="btn line" href="#play">놀이시설 10가지 전체 보기</a><a class="btn line" href="#kids">아이와 함께라면 먼저 읽기</a></div>
  </div></div>
 
- <div class="space band"><div class="wrap g2">
-  <figure><img class="photo" src="img/pod-village.jpg" alt="통유리 우주선 글램핑 객실이 줄지어 선 마을, 데크에서 바비큐를 즐기는 가족" loading="lazy"><figcaption>완공 후 예상 이미지</figcaption></figure>
-  <div>
+ <div class="space sp-hero" style="background-image:url(img/pod-village.jpg)" role="img" aria-label="통유리 우주선 글램핑 객실이 줄지어 선 마을, 데크에서 바비큐를 즐기는 가족">
+  <p class="cap">완공 후 예상 이미지</p>
+  <div class="wrap">
    <span class="badge">2027년 봄 오픈 예정</span>
-   <h2>숲속에 착륙한 우주선 글램핑<span class="pods"></span></h2>
+   <h2>숲속에 착륙한 우주선</h2>
    <p class="lead">장비 없이 몸만 오세요. 3중 유리 통창 너머로 숲과 별을 보는 캡슐형 글램핑이 캠핑장 입구 놀이터 앞에 들어섭니다. 지금 사전예약 대기명단을 받고 있어요.</p>
-   <div class="cta"><a class="btn" href="#waitlist">대기명단 등록</a></div>
+   <div class="cta" style="margin-top:22px"><a class="btn" href="#waitlist">대기명단 등록</a></div>
   </div>
- </div></div>
+ </div>
 
  <div class="band"><div class="wrap mascot">
   <figure><img src="img/woozoo.jpg" alt="이달의 우수직원 포스터: 고객 만족 1위 직원, 우주 매니저님. 진돗개, 2살, 수컷. 근무 중 졸음 208건, 고객 만족도 별 다섯 개, 대표 후기 매니저님 귀여워서 하루 연장했어요" loading="lazy"></figure>
@@ -254,7 +338,7 @@ dialog.pop .cta{justify-content:center}
   <p class="lead">사이트마다 바닥과 위치가 달라요. 아이를 지켜보려면 K존, 조용히 쉬려면 A존, 짐이 많으면 C존을 추천해요. 장비 없이 오시려면 글램핑을 보세요.</p><p class="note">구역 사진은 분위기를 보여 드리는 연출 이미지예요.</p>
   <div class="grid" style="margin-top:16px">
    <article class="pcard"><img src="img/zone-a.jpg" alt="파쇄석 위 텐트와 타프를 친 A구역 캠핑 사이트" loading="lazy"><div class="tx"><h3>A존 · 8사이트</h3><p class="zprice">70,000원 · 기준 4인 / 최대 5인</p><ul class="chips"><li>파쇄석</li><li>계곡 쪽</li><li>조용한 자리</li></ul><p>계곡 쪽 위편. 물소리를 들으며 조용히 머물기 좋아요.</p></div></article>
-   <article class="pcard"><img src="img/zone-b.jpg" alt="통유리 우주선 글램핑 객실이 늘어선 B존" loading="lazy"><div class="tx"><h3>B존 · 우주선 글램핑</h3><p>입구 놀이터 앞 우주선 글램핑<span class="pods"></span>. 2027년 봄 오픈 예정이에요.</p><a class="btn sm" style="margin-top:12px" href="#glamping">우주선 글램핑 보기</a></div></article>
+   <article class="pcard"><img src="img/zone-b.jpg" alt="통유리 우주선 글램핑 객실이 늘어선 B존" loading="lazy"><div class="tx"><h3>B존 · 우주선 글램핑</h3><p>입구 놀이터 앞 우주선 글램핑. 2027년 봄 오픈 예정이에요.</p><a class="btn sm" style="margin-top:12px" href="#glamping">우주선 글램핑 보기</a></div></article>
    <article class="pcard"><img src="img/zone-c.jpg" alt="소나무 아래 텐트를 친 C존 사이트" loading="lazy"><div class="tx"><h3>C존 · 11사이트</h3><p class="zprice">70,000원 · 기준 4인 / 최대 5인</p><ul class="chips"><li>파쇄석</li><li>소나무 그늘</li><li>주차장 옆</li></ul><p>주차장 바로 옆이라 짐 옮기기가 가장 편한 자리.</p></div></article>
    <article class="pcard"><img src="img/zone-d.jpg" alt="나무 데크 위에 텐트를 친 D존 사이트" loading="lazy"><div class="tx"><h3>D존(데크) · 7사이트</h3><p class="zprice">70,000원 · 기준 4인 / 최대 5인</p><ul class="chips"><li>데크</li><li>수영장 옆</li><li>비 와도 뽀송</li></ul><p>수영장을 둘러싼 데크. 비 와도 바닥이 뽀송해요.</p></div></article>
    <article class="pcard"><img src="img/zone-k.jpg" alt="건물 옆 인조잔디 위에 텐트를 친 K존 사이트" loading="lazy"><div class="tx"><h3>K존 · 3사이트</h3><p class="zprice">70,000원 · 기준 4인 / 최대 5인</p><ul class="chips"><li>인조잔디</li><li>매점·수영장 앞</li><li>아이 지켜보기 좋음</li></ul><p>매점·수영장 바로 앞. 아이 지켜보기 가장 쉬운 자리.</p></div></article>
@@ -265,13 +349,14 @@ dialog.pop .cta{justify-content:center}
   <h2>캠핑 요금 안내</h2>
   <p class="note">아래는 기준 요금이며, 성수기와 현장 상황에 따라 달라질 수 있습니다. 정확한 금액은 예약 문의 때 안내드려요.</p>
   <div class="grid" style="margin-top:14px">
-   <div class="card stay"><h3>기본 사이트</h3><div class="price">70,000원 <small>/ 1박</small></div><p>A존·C존·D존(데크)·K존. 기준 4인 / 최대 5인, 차량 1대 포함.</p></div>
+   <div class="card stay"><h3>기본 사이트</h3><div class="price">70,000원 <small>/ 1박</small></div><div class="price">130,000원 <small>/ 2박</small></div><p>A존·C존·D존(데크)·K존. 기준 4인 / 최대 5인, 차량 1대 포함.</p></div>
    <div class="card stay"><h3>장박</h3><div class="price">400,000원 <small>/ 월</small></div><p>한 달 동안 한자리에 머무는 요금. 자리 상황에 따라 상담이 필요해요.</p></div>
   </div>
   <h3 style="margin-top:28px">추가 요금 · 인원 기준</h3>
   <div class="scroll"><table>
    <thead><tr><th>항목</th><th>캠핑 사이트</th></tr></thead>
    <tbody>
+    <tr><td>1박 / 2박 요금</td><td>70,000원 / 130,000원</td></tr>
     <tr><td>기준 / 최대 인원</td><td>4인 / 5인</td></tr>
     <tr><td>포함 차량</td><td>1대</td></tr>
     <tr><td>추가 1인 (1박)</td><td class="n">10,000원</td></tr>
@@ -285,7 +370,7 @@ dialog.pop .cta{justify-content:center}
    <li><span>엄마·아빠·아이 2명·24개월 미만 아기 1명</span><b>70,000원</b></li>
    <li><span>5인 가족 · 차량 1대</span><b>80,000원</b></li>
    <li><span>4인 가족 · 차량 2대</span><b>80,000원</b></li>
-   <li><span>4인 가족 2박</span><b>140,000원</b></li>
+   <li><span>4인 가족 2박</span><b>130,000원</b></li>
   </ul>
   <details class="acc" id="refund-info">
    <summary>예약 취소와 환불 안내</summary>
@@ -322,16 +407,16 @@ dialog.pop .cta{justify-content:center}
 
 <!-- 우주선 글램핑 -->
 <section class="view" id="v-glamping">
- <div class="space band"><div class="wrap g2">
-  <div>
+ <div class="space sp-hero" style="background-image:url(img/pod-village.jpg)" role="img" aria-label="통유리 우주선 글램핑 객실이 줄지어 선 마을, 데크에서 바비큐를 즐기는 가족">
+  <p class="cap">완공 후 예상 이미지</p>
+  <div class="wrap">
    <span class="badge">2027년 봄 오픈 예정</span>
-   <h1>꼬마 우주비행사 기지,<br>우주선 글램핑<span class="pods"></span></h1>
-   <p class="lead" style="margin-top:12px">숲속에 우주선이 착륙했어요. 하얀 캡슐 안, 3중 유리 통창 너머로 숲과 밤하늘이 펼쳐지는 글램핑입니다. 2027년 봄, 캠핑장 입구 놀이터 앞에 문을 열어요.</p>
-   <div class="cta"><a class="btn" href="#waitlist">대기명단 등록</a></div>
+   <h1>꼬마 우주비행사 기지,<br>우주선 글램핑</h1>
+   <p class="lead">숲속에 우주선이 착륙했어요. 하얀 캡슐 안, 3중 유리 통창 너머로 숲과 밤하늘이 펼쳐지는 글램핑입니다. 2027년 봄, 캠핑장 입구 놀이터 앞에 문을 열어요.</p>
+   <div class="cta" style="margin-top:22px"><a class="btn" href="#waitlist">대기명단 등록</a></div>
   </div>
-  <figure><img class="photo" src="img/pod-village.jpg" alt="통유리 우주선 글램핑 객실이 줄지어 선 마을, 데크에서 바비큐를 즐기는 가족"><figcaption>완공 후 예상 이미지</figcaption></figure>
- </div></div>
- <div class="band sand"><div class="wrap">
+ </div>
+ <div class="space band"><div class="wrap">
   <h2>장비 없이, 몸만 탑승하세요</h2>
   <p class="lead">텐트 치고 걷는 수고 없이 도착하자마자 쉬는 하루. 문을 열면 바로 놀이터예요.</p>
   <div class="grid" style="margin-top:16px">
@@ -352,7 +437,7 @@ dialog.pop .cta{justify-content:center}
   </ol>
   <figure style="margin-top:24px;max-width:860px"><img class="photo" src="img/pod1.jpg" alt="잔디 위에 설치된 우주선 글램핑 객실" loading="lazy"><figcaption>현재 설치 중인 실제 우주선 객실</figcaption></figure>
  </div></div>
- <div class="band" id="pod-gallery"><div class="wrap">
+ <div class="space band" id="pod-gallery"><div class="wrap">
   <h2>우주선 객실 미리 보기</h2>
   <p class="lead">들어설 우주선과 같은 캡슐형 모델의 바깥과 안쪽 모습이에요. 통창 너머 풍경, 천창, 거실·주방·욕실까지 미리 둘러보세요.</p>
   <div class="fgrid" style="margin-top:16px">
@@ -367,7 +452,7 @@ dialog.pop .cta{justify-content:center}
   </div>
   <p class="note" style="margin-top:14px">제조사 제공 예시 이미지예요. 실제 객실의 구성과 인테리어는 다를 수 있어요.</p>
  </div></div>
- <div class="band sand" id="pod-case"><div class="wrap">
+ <div class="space band" id="pod-case"><div class="wrap">
   <span class="badge">시공 사례</span>
   <h2>같은 모델, 먼저 문을 연 곳</h2>
   <p class="lead">세렌디피아에 들어설 우주선과 같은 캡슐형 모델의 국내 시공 사례(전남 고흥)예요. 밤 조명과 데크, 통창 침실 분위기를 미리 느껴 보세요.</p>
@@ -378,7 +463,7 @@ dialog.pop .cta{justify-content:center}
    <figure><img src="img/case-4.jpg" alt="소나무 숲속에 놓인 캡슐형 객실 전경" loading="lazy"><figcaption>숲속 전경 (시공 사례 · 전남 고흥 우주선캠프 · 출처: 네이버 지도 공개 사진)</figcaption></figure>
    <figure><img src="img/case-5.jpg" alt="통창 너머로 나무가 보이는 캡슐형 객실 침실" loading="lazy"><figcaption>통창 침실 (시공 사례 · 전남 고흥 우주선캠프 · 출처: 네이버 지도 공개 사진)</figcaption></figure>
   </div>
-  <div class="warn" role="note" style="margin-top:16px;border-color:var(--forest);background:var(--card)"><b>세렌디피아 양평은 현재 공사 중이며, 완공 사진은 곧 업데이트됩니다.</b> 위 사진은 공개된 지도 앱(네이버 지도)에서 캡처한 다른 지역의 같은 모델 시공 사례로, 세렌디피아 객실의 배치·조경·조명·부대시설은 다를 수 있어요.</div>
+  <div class="warn" role="note" style="margin-top:16px"><b>세렌디피아 양평은 현재 공사 중이며, 완공 사진은 곧 업데이트됩니다.</b> 위 사진은 공개된 지도 앱(네이버 지도)에서 캡처한 다른 지역의 같은 모델 시공 사례로, 세렌디피아 객실의 배치·조경·조명·부대시설은 다를 수 있어요.</div>
  </div></div>
  <div class="band sand" id="ger"><div class="wrap g2">
   <figure><img class="photo" src="img/ger.jpg" alt="W-1부터 W-4까지 파쇄석 위 나무 데크에 줄지어 선 흰색 게르 글램핑, 데크에서 식사하는 가족들" loading="lazy"><figcaption>완공 후 예상 이미지 (연출)</figcaption></figure>
@@ -395,7 +480,7 @@ dialog.pop .cta{justify-content:center}
   </div>
  </div></div>
  <div class="band" id="waitlist"><div class="wrap g2" style="align-items:start">
-  <div><h2>글램핑 대기명단</h2><p class="lead">우주선 글램핑<span class="pods"></span>, 게르 <span class="gers">4</span>동. 대기명단에 남겨 주시면 오픈 일정과 사전예약 안내를 가장 먼저, 순서대로 연락드립니다.</p></div>
+  <div><h2>글램핑 대기명단</h2><p class="lead">우주선 글램핑과 게르 <span class="gers">4</span>동. 대기명단에 남겨 주시면 오픈 일정과 사전예약 안내를 가장 먼저, 순서대로 연락드립니다.</p></div>
   <form name="waitlist" method="POST" data-kind="대기명단">
    <input type="hidden" name="구분" value="글램핑 대기명단">
    <label>이름<input name="name" required autocomplete="name"></label>
@@ -430,7 +515,7 @@ dialog.pop .cta{justify-content:center}
    </div>
    <ul class="hours">
     <li><b>아기 요금</b><span>24개월 미만은 무료예요. 단, 사이트 인원에는 포함돼요.</span></li>
-    <li><b>아이 인원</b><span>아이도 1명으로 셉니다. 기준 4인을 넘으면 1인 10,000원.</span></li>
+    <li><b>아이 인원</b><span>아이도 어른과 똑같이 인원에 포함돼요. 4명까지는 사이트 요금(1박 70,000원)에 포함되고, 5번째 1명부터 1박에 10,000원이 추가돼요.</span></li>
     <li><b>수영장</b><span>6월 중순부터 주말 프리 오픈(11~17시), 7~8월은 매일 운영. 음식물은 가지고 들어갈 수 없어요.</span></li>
     <li><b>비 오는 날</b><span>실내놀이터와 찜질방은 날씨와 상관없이 이용할 수 있어요.</span></li>
     <li><b>다쳤을 때</b><span>매점·체크인 사무실에 구급약품이 있어요.</span></li>
@@ -462,9 +547,9 @@ dialog.pop .cta{justify-content:center}
    <article class="pcard"><img src="img/indoor.jpg" alt="실내놀이터" loading="lazy"><div class="tx"><span class="when">사계절 · 비 와도 OK</span><h3>실내놀이터</h3><p>대형 에어바운스가 있는 실내 공간. 문은 꼭 닫아 주세요.</p></div></article>
    <article class="pcard"><img src="img/trampoline.jpg" alt="트램펄린" loading="lazy"><div class="tx"><span class="when">사계절</span><h3>트램펄린</h3><p>그물로 안전하게 둘러싼 트램펄린에서 하늘까지 퐁퐁.</p></div></article>
    <article class="pcard"><img src="img/sand.jpg" alt="모래놀이터" loading="lazy"><div class="tx"><span class="when">봄~가을</span><h3>모래놀이터</h3><p>삽과 양동이로 만드는 모래성. 데크 옆이라 부모님은 앉아서 지켜보세요.</p></div></article>
-   <article class="pcard"><img src="img/1796902781308_image.png" alt="찜질복을 입은 가족들이 찜질방에 둘러앉아 쉬는 모습" loading="lazy"><div class="tx"><span class="when">사계절</span><h3>찜질방</h3><p>캠핑 뒤 몸을 녹이는 건식 찜질방. 젖은 옷·수영복 차림은 입장할 수 없어요.</p></div></article>
+   <article class="pcard"><img src="img/sauna.jpg" alt="나무 벤치와 매트가 깔린 찜질방에서 주황색 찜질복을 입고 쉬며 간식을 나누는 가족들" loading="lazy"><div class="tx"><span class="when">사계절</span><h3>찜질방</h3><p>캠핑 뒤 몸을 녹이는 건식 찜질방. 젖은 옷·수영복 차림은 입장할 수 없어요.</p></div></article>
    <article class="pcard"><img src="img/store.jpg" alt="매점" loading="lazy"><div class="tx"><span class="when">월~목 09~20시 · 금~일 09~21시</span><h3>매점</h3><p>캐릭터컵 슬러시, 라면, 음료, 장난감과 캠핑 소모품.</p></div></article>
-   <article class="pcard"><img src="img/a6db8f4a-f25e-4348-ba4c-eaec49d60b0f.png" alt="아이들이 모여 보는 마술쇼와 장난감을 사고파는 행복 장터" loading="lazy"><div class="tx"><span class="when">주말</span><h3>마술쇼 · 행복 장터</h3><p>주말마다 열리는 마술쇼와, 아이가 직접 물건을 파는 행복 장터.</p></div></article>
+   <article class="pcard"><img src="img/magic-happy.jpg" alt="아이들이 모여 보는 마술쇼와 장난감을 사고파는 행복 장터" loading="lazy"><div class="tx"><span class="when">주말</span><h3>마술쇼 · 행복 장터</h3><p>주말마다 열리는 마술쇼와, 아이가 직접 물건을 파는 행복 장터.</p></div></article>
   </div>
   <p class="note" style="margin-top:18px">일부 사진은 시설 이해를 돕기 위한 연출 이미지입니다.</p>
  </div></div>
@@ -548,19 +633,20 @@ dialog.pop .cta{justify-content:center}
 <dialog class="pop" id="camfitPop" aria-labelledby="camfitPopT">
  <h3 id="camfitPopT">온라인 예약 연결 준비 중이에요</h3>
  <p>곧 캠핏에서 바로 예약하실 수 있어요. 지금은 아래 번호로 전화 주시면 예약을 도와드릴게요.</p>
- <p style="font-family:Jua;font-size:28px;color:var(--accent);margin:-6px 0 18px">010-6557-9600</p>
+ <p class="num" style="margin:-6px 0 18px">010-6557-9600</p>
  <div class="cta"><button class="btn" type="button" id="camfitClose">확인</button></div>
 </dialog>
 
 <dialog class="pop" id="telPop" aria-labelledby="telPopT">
  <h3 id="telPopT">전화 예약 안내</h3>
  <p>아래 번호로 전화 주시면 예약을 도와드릴게요. 상담 시간은 09:00 ~ 18:00이에요.</p>
- <p style="font-family:Jua;font-size:28px;color:var(--accent);margin:-6px 0 4px">010-6557-9600</p>
+ <p class="num" style="margin:-6px 0 4px">010-6557-9600</p>
  <p style="margin:0 0 18px">010-4168-6648</p>
  <div class="cta"><a class="btn mobile-only" href="tel:01065579600">바로 전화 걸기</a><button class="btn line" type="button" id="telClose">확인</button></div>
 </dialog>
 
-<div class="callbar"><a class="btn camfit" href="#">캠핑, 글램핑 예약</a><a class="btn line" style="color:#fff" href="#contact">문의 남기기</a></div>
+<!-- 휴대폰 하단 고정 바. 지금은 '예약 문의' 폼으로 연결. SITE.camfitUrl 을 넣으면 자동으로 온라인 예약 버튼으로 바뀝니다. -->
+<div class="callbar"><div class="cb-tx"><b>2027년 1월 오픈</b>1월부터 예약 접수</div><a class="btn camfit" href="#contact">예약 문의</a></div>
 
 <script>
 /* ===== 쉽게 고치는 설정 =====
@@ -569,7 +655,8 @@ dialog.pop .cta{justify-content:center}
 const SITE = {
   podCount: 0,   // 우주선 글램핑 대수 (0이면 대수 표기 안 함)
   gerCount: 4,   // 게르 글램핑 동 수
-  /* 캠핏 예약 페이지 주소. 비워 두면 '캠핑, 글램핑 예약' 버튼(오른쪽 위, 휴대폰 하단 바)을 눌렀을 때 '연결 준비 중' 안내 창이 뜹니다.
+  /* 캠핏 예약 페이지 주소. 비워 두면 오른쪽 위와 휴대폰 하단의 '예약 문의' 버튼이 문의 폼으로 연결됩니다.
+     주소를 넣으면 그 버튼들이 '캠핑, 글램핑 예약'으로 바뀌고 캠핏으로 연결됩니다.
      예: camfitUrl: 'https://camfit.co.kr/camp/xxxx' */
   camfitUrl: '',
   /* 대기명단·문의 접수용 Formspree 폼 ID (README.txt 참고).
@@ -589,8 +676,8 @@ const pop=document.getElementById('camfitPop');
 document.getElementById('camfitClose').addEventListener('click',()=>pop.close());
 pop.addEventListener('click',e=>{if(e.target===pop)pop.close()});
 for(const c of document.querySelectorAll('.camfit')){
- if(SITE.camfitUrl){c.href=SITE.camfitUrl;c.target='_blank';c.rel='noopener'}
- else c.addEventListener('click',e=>{e.preventDefault();pop.showModal()});
+ /* camfitUrl 이 있으면 온라인 예약으로, 비어 있으면 '예약 문의' 폼(#contact)으로 연결 */
+ if(SITE.camfitUrl){c.href=SITE.camfitUrl;c.target='_blank';c.rel='noopener';c.textContent='캠핑, 글램핑 예약'}
 }
 const views=['home','camping','glamping','play','guide','contact'];
 const titles={home:'',camping:'사이트·요금',glamping:'우주선 글램핑',play:'놀이시설',guide:'이용 안내',contact:'예약·문의'};
