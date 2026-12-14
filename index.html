@@ -8,6 +8,8 @@
 <meta property="og:title" content="세렌디피아 어반피크닉 양평 | 아이가 주인공이 되는 숲속 놀이 캠핑">
 <meta property="og:description" content="양평 단월면 가족 캠핑장. 2027년 1월 새 단장 오픈, 우주선 글램핑·게르 글램핑 오픈 예정.">
 <meta property="og:image" content="img/pool.jpg">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -41,6 +43,7 @@ p{margin:0 0 12px}a{color:inherit}
 header.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line2)}
 .top .wrap{display:flex;align-items:center;gap:8px 24px;padding:0 max(4.5vw,16px);min-height:72px;flex-wrap:wrap}
 .logo{font-family:Jua,"Noto Sans KR",sans-serif;font-size:22px;text-decoration:none;line-height:1.05;margin-right:auto;color:var(--forest)}
+.logo{display:flex;align-items:center;gap:10px}.logo img{width:auto;height:40px;display:block;flex:none}
 .logo small{display:block;font:500 11px "Noto Sans KR";color:var(--soft);letter-spacing:.04em}
 nav.menu{display:flex;gap:2px 22px;flex-wrap:wrap;font-size:15px;font-weight:500}
 nav.menu a{text-decoration:none;padding:24px 0 22px;border-bottom:2px solid transparent;color:var(--soft);transition:color .15s}
@@ -192,6 +195,7 @@ form .btn{width:100%}
 .sp-hero h1,.sp-hero h2{font-size:clamp(38px,7vw,80px);line-height:1.02;margin-bottom:18px;max-width:14em}
 .sp-hero .lead{font-size:clamp(16px,1.8vw,19px);color:#e8e9ee;max-width:36em}
 .sp-hero .cap{position:absolute;top:18px;right:max(4.5vw,16px);font-size:11px;letter-spacing:.14em;color:rgba(255,255,255,.75);margin:0}
+.podlogo{display:block;width:clamp(120px,14vw,168px);height:auto;border-radius:24px;margin-bottom:22px;box-shadow:0 12px 40px rgba(0,0,0,.45)}
 .mission{counter-reset:m;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;border-top:1px solid var(--nline)}
 .mission li{padding:22px 20px 22px 0;border-bottom:1px solid var(--nline);font-size:17px;color:#fff}
 .mission li::before{counter-increment:m;content:"MISSION 0" counter(m);display:block;font-size:12px;letter-spacing:.18em;color:var(--sun);margin-bottom:8px;font-weight:700}
@@ -201,6 +205,7 @@ footer{background:var(--wash);color:var(--soft);font-size:14px;border-top:1px so
 footer .wrap{display:grid;gap:8px}footer .row{display:flex;flex-wrap:wrap;gap:4px 22px}
 footer a{color:var(--ink);text-decoration:underline}
 footer strong{color:var(--ink)}
+.flogo{width:180px;height:auto;display:block;margin:0 0 4px -8px}
 .notice{background:var(--forest);color:#fff;text-align:center;font-weight:500;font-size:14px;padding:9px 16px}
 .notice a{color:#fff;font-weight:700}
 dialog.pop{border:0;border-radius:var(--r-lg);padding:28px 24px;max-width:min(360px,90vw);background:#fff;color:var(--ink);text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3)}
@@ -216,7 +221,7 @@ dialog.pop .cta{justify-content:center}
 .callbar{display:none}
 @media(max-width:760px){
  .top .wrap{min-height:0;padding-top:12px;gap:0 12px}
- .logo{margin-bottom:2px}
+ .logo{margin-bottom:2px}.logo img{height:34px}
  nav.menu{order:3;width:calc(100% + 32px);margin:0 -16px;padding:0 16px;overflow-x:auto;flex-wrap:nowrap;gap:22px;scrollbar-width:none}
  nav.menu::-webkit-scrollbar{display:none}
  nav.menu a{flex:none;padding:12px 0 10px}
@@ -240,7 +245,7 @@ dialog.pop .cta{justify-content:center}
 </head>
 <body>
 <header class="top"><div class="wrap">
- <a class="logo" href="#home">세렌디피아 양평<small>Urban Picnic Yangpyeong</small></a>
+ <a class="logo" href="#home"><img src="img/logo-mark.png" alt="" width="35" height="40"><span>세렌디피아 양평<small>Urban Picnic Yangpyeong</small></span></a>
  <nav class="menu" aria-label="주 메뉴">
   <a href="#camping">사이트·요금</a><a href="#glamping">우주선 글램핑<span class="soon">2027 봄</span></a><a href="#ger">게르 글램핑<span class="soon">오픈 예정</span></a><a href="#play">놀이시설</a><a href="#guide">이용 안내</a><a href="#contact">예약·문의</a>
  </nav>
@@ -410,6 +415,7 @@ dialog.pop .cta{justify-content:center}
  <div class="space sp-hero" style="background-image:url(img/pod-village.jpg)" role="img" aria-label="통유리 우주선 글램핑 객실이 줄지어 선 마을, 데크에서 바비큐를 즐기는 가족">
   <p class="cap">완공 후 예상 이미지</p>
   <div class="wrap">
+   <img class="podlogo" src="img/logo-pod.jpg" alt="세렌디피아 우주선 글램핑 로고: 풍선이 달린 파란 돔 우주선" width="180" height="180">
    <span class="badge">2027년 봄 오픈 예정</span>
    <h1>꼬마 우주비행사 기지,<br>우주선 글램핑</h1>
    <p class="lead">숲속에 우주선이 착륙했어요. 하얀 캡슐 안, 3중 유리 통창 너머로 숲과 밤하늘이 펼쳐지는 글램핑입니다. 2027년 봄, 캠핑장 입구 놀이터 앞에 문을 열어요.</p>
@@ -623,7 +629,8 @@ dialog.pop .cta{justify-content:center}
 
 
 <footer class="band"><div class="wrap">
- <strong style="color:#fff">세렌디피아 어반피크닉 양평</strong>
+ <img class="flogo" src="img/logo.png" alt="세렌디피아 어반피크닉 양평 로고: 풍선이 달린 파란 텐트" width="180" height="161">
+ <strong>세렌디피아 어반피크닉 양평</strong>
  <div class="row"><span>경기도 양평군 단월면 마산머리길 28-36</span><span>010-6557-9600 · 010-4168-6648</span><span>algonany@naver.com</span><span><a href="https://www.instagram.com/serendipia_u.p_yangpyeong/" target="_blank" rel="noopener">인스타그램 @serendipia_u.p_yangpyeong</a></span></div>
  <div class="row"><span>대표자 · 사업자등록번호 · 통신판매업신고: 등록 후 기재</span></div>
  <div class="row"><span>일부 사진은 시설 이해를 돕기 위한 연출 이미지입니다.</span></div>
