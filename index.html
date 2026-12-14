@@ -244,6 +244,8 @@ dialog.pop .cta{justify-content:center}
 
 /* 근처 놀거리 */
 nav.menu{column-gap:16px}@media(min-width:861px){nav.menu{font-size:14.5px}}
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}.jump a{border:1px solid var(--line);border-radius:999px;padding:9px 18px;text-decoration:none;font-weight:500;font-size:15px;color:var(--ink);background:#fff}.jump a:hover{border-color:var(--ink)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:s}.steps li{background:#fff;border:1px solid var(--sandline);border-radius:var(--r-md);padding:14px 18px;color:var(--body)}.steps b{display:block;color:var(--forest);font-size:14px;margin-bottom:2px}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 22px}
 .filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font:inherit;font-size:14px;font-weight:500;cursor:pointer;color:var(--ink)}
 .filters button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
@@ -254,6 +256,7 @@ nav.menu{column-gap:16px}@media(min-width:861px){nav.menu{font-size:14.5px}}
 .ncard h3{font-size:17px;margin:6px 0 0}
 .ncard .meta{font-size:13px;color:var(--soft);margin:0}
 .ncard .meta b{color:var(--ink)}
+a.ncard.lk{text-decoration:none;color:inherit;transition:border-color .15s}a.ncard.lk:hover{border-color:var(--ink)}
 .ncard p{margin:0;color:var(--body);font-size:15px}
 .ncard .tip{font-size:14px;background:var(--wash);border-radius:10px;padding:8px 12px;color:var(--ink)}
 .ncard .links{margin-top:auto;padding-top:8px;font-size:14px;display:flex;gap:12px;flex-wrap:wrap}
@@ -306,6 +309,15 @@ nav.menu{column-gap:16px}@media(min-width:861px){nav.menu{font-size:14.5px}}
   </div>
  </div>
 
+ <div class="band sand"><div class="wrap">
+  <h2>캠핑장 밖에서도</h2>
+  <p class="lead">5분 거리 낚시터부터 양떼목장, 용문사까지. 단체 현장학습도 받아요.</p>
+  <div class="grid" style="margin-top:18px">
+   <a class="ncard lk" href="#fishing"><span class="ic fish" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c3-5 9-6 13-3l5-3v12l-5-3c-4 3-10 2-13-3z"/><circle cx="8" cy="11" r="1" fill="currentColor"/></svg></span><h3>아빠는 출조 중</h3><p>아빠는 가까운 낚시터, 가족은 캠핑장 놀이터.</p></a>
+   <a class="ncard lk" href="#tour"><span class="ic nature" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l6 9h-4l4 6H6l4-6H6z"/><path d="M12 18v3"/></svg></span><h3>가족 관광지</h3><p>양떼목장, 민물고기생태학습관, 용문사, 자연휴양림.</p></a>
+   <a class="ncard lk" href="#group"><span class="ic kid" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></span><h3>유치원·학교 현장학습</h3><p>토끼 마을과 놀이시설을 한 울타리 안에서.</p></a>
+  </div>
+ </div></div>
  <div class="band"><div class="wrap mascot">
   <figure><img src="img/woozoo.jpg" alt="이달의 우수직원 포스터: 고객 만족 1위 직원, 우주 매니저님. 진돗개, 2살, 수컷. 근무 중 졸음 208건, 고객 만족도 별 다섯 개, 대표 후기 매니저님 귀여워서 하루 연장했어요" loading="lazy"></figure>
   <div>
@@ -589,25 +601,38 @@ nav.menu{column-gap:16px}@media(min-width:861px){nav.menu{font-size:14.5px}}
 </section>
 
 
-<!-- 근처 놀거리 -->
+<!-- 근처 관광지 -->
 <section class="view" id="v-nearby">
  <div class="band"><div class="wrap">
-  <h1>캠핑장 밖, 차로 30분 안의 관광지</h1>
-  <p class="lead" style="margin-top:12px">낚시터, 아이 체험, 숲과 계곡까지. 체크인 전이나 퇴실 후에 들르기 좋은 곳을 골랐어요. 운영 시간과 요금은 바뀔 수 있으니 출발 전에 꼭 확인해 주세요.</p>
-  <div class="pkg" id="fishing" style="margin-top:26px">
-   <span class="tag">2027년 1월 예약 오픈과 함께 공개</span>
-   <h2>아빠는 출조 중</h2>
-   <p class="lead" style="margin-top:8px">아빠는 찌를 보고, 엄마는 커피를 보고, 아이는 토끼를 봅니다.</p>
-   <ol>
-    <li>체크인하고 짐만 내리면 아빠는 가까운 제휴 낚시터로 출발해요.</li>
-    <li>엄마와 아이는 튜브 썰매장, 에어바운스, 토끼 먹이주기로 오후를 보내요.</li>
-    <li>해 질 녘 아빠가 돌아오면 아이가 '꼬마 낚시왕 미션북'에 오늘의 조과를 기록해요.</li>
+  <h1>캠핑장 밖, 차로 30분 안의 즐거움</h1>
+  <p class="lead" style="margin-top:12px">아빠는 가까운 낚시터로, 가족은 동물 농장과 숲으로. 체크인 전이나 퇴실 후에 들르기 좋은 곳만 골랐어요.</p>
+  <nav class="jump" aria-label="바로 가기"><a href="#fishing">낚시터</a><a href="#tour">가족 관광지</a><a href="#group">현장학습</a></nav>
+ </div></div>
+ <div class="band sand" id="fishing"><div class="wrap">
+  <div class="g2" style="align-items:start">
+   <div>
+    <span class="tag">2027년 1월 예약 오픈과 함께 공개</span>
+    <h2 style="margin-top:10px">아빠는 출조 중</h2>
+    <p class="lead">아빠는 찌를 보고, 엄마는 커피를 보고, 아이는 토끼를 봅니다.</p>
+   </div>
+   <ol class="steps">
+    <li><b>오후 2시</b>체크인하고 짐만 내리면 아빠는 가까운 제휴 낚시터로 출발해요.</li>
+    <li><b>오후 내내</b>엄마와 아이는 튜브 썰매장, 에어바운스, 토끼 먹이주기로 놀아요.</li>
+    <li><b>해 질 녘</b>아빠가 돌아오면 아이가 '꼬마 낚시왕 미션북'에 오늘의 조과를 기록해요.</li>
    </ol>
-   <p style="margin:18px 0 0"><a class="btn" href="#contact">패키지 오픈 알림 받기</a></p>
   </div>
-  <div class="filters" role="group" aria-label="종류로 보기" id="nfilter"></div>
-  <div class="grid" id="nlist"></div>
-  <p class="note" style="margin-top:18px">거리는 캠핑장(마산머리길 28-36)에서 차로 가는 대략적인 시간이에요. 다른 업체 사진은 쓰지 않고, 지도 링크로 안내합니다.</p>
+  <h3 style="margin:30px 0 14px">가까운 낚시터</h3>
+  <div class="grid" data-group="fish"></div>
+ </div></div>
+ <div class="band" id="tour"><div class="wrap">
+  <h2>가족 관광지</h2>
+  <p class="lead">아이와 함께 가기 좋은 체험과 자연. 운영 시간과 요금은 바뀔 수 있으니 출발 전에 확인해 주세요.</p>
+  <div class="grid" data-group="tour" style="margin-top:18px"></div>
+  <p class="note" style="margin-top:18px">시간은 캠핑장(마산머리길 28-36)에서 차로 가는 대략적인 시간이에요. 다른 곳의 사진 대신 지도 링크로 안내해요.</p>
+ </div></div>
+ <div class="band sand"><div class="wrap g2">
+  <div><h2>유치원·학교 단체라면</h2><p class="lead">토끼 마을, 사계절 튜브 썰매장, 실내놀이터, 트램펄린, 에어바운스를 한 울타리 안에서. 평일 현장학습 코스를 안내해 드려요.</p></div>
+  <p style="margin:0"><a class="btn" href="#group">현장학습 코스 보기</a></p>
  </div></div>
 </section>
 
@@ -781,7 +806,7 @@ function show(){
  if(h==='ger'){h='glamping';jump='ger'}
  if(h==='refund'){h='camping';jump='refund-info';document.getElementById('refund-info').open=true}
  if(h==='kids'){h='play';jump='kids'}
- if(h==='fishing'){h='nearby';jump='fishing'}
+ if(h==='fishing'||h==='tour'){jump=h;h='nearby'}
  if(h==='daypass'){h='play';jump='daypass'}
  const v=views.includes(h)?h:'home';
  for(const id of views){document.getElementById('v-'+id).classList.toggle('on',id===v)}
@@ -795,24 +820,22 @@ const gal=document.getElementById('gal');
 for(const b of document.querySelectorAll('.galnav button'))b.addEventListener('click',()=>gal.scrollBy({left:(+b.dataset.d)*gal.clientWidth*.8,behavior:'smooth'}));
 gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight')gal.scrollBy({left:gal.clientWidth*.8});if(e.key==='ArrowLeft')gal.scrollBy({left:-gal.clientWidth*.8})});gal.tabIndex=0;
 
-/* 근처 놀거리: 이 목록만 고치면 화면이 바뀝니다 */
+/* 근처 관광지: 이 목록만 고치면 화면이 바뀝니다 (cat: fish 낚시터 / kid 아이 체험 / nature 관광·자연) */
 const NEARBY=[
- {cat:'fish',name:'대명낚시터',area:'단월면 소부록길 35',dist:'약 5~10분',season:'사계절 · 24시간',desc:'메기·향어 잡이터. 겨울엔 하우스 낚시, 봄부터 장어.',tip:'아빠는 출조 중 패키지 제휴 예정',q:'양평 대명낚시터'},
+ {cat:'fish',name:'대명낚시터',area:'단월면 소부록길 35',dist:'약 5~10분',season:'사계절 · 24시간',desc:'메기·향어 잡이터. 겨울엔 하우스 낚시, 봄부터 장어.',tip:'아빠는 출조 중 제휴 예정',q:'양평 대명낚시터'},
  {cat:'fish',name:'백동낚시터',area:'단월면 백동길 269-19',dist:'약 15분',season:'사계절',desc:'붕어·향어·메기·잉어를 노리는 저수지 낚시터.',q:'양평 백동낚시터'},
- {cat:'fish',name:'양평빙송어축제 (수미마을)',area:'단월면 봉상리 곱다니길 55-2',dist:'약 15~20분',season:'2026.12.5 ~ 2027.3.7 · 10~17시',desc:'실내 돔 송어 맨손잡기, 빙어 뜰채, 눈썰매, 만들기 체험.',tip:'겨울엔 온 가족 낚시 체험으로 좋아요',q:'양평 수미마을'},
- {cat:'kid',name:'민물고기생태학습관',area:'용문면 상광길 23-2',dist:'약 20~25분',season:'화~일 10~17시 · 월 휴관',desc:'민물고기 70여 종과 철갑상어, 터치 풀, 먹이주기 체험. 무료.',tip:'아빠가 잡을 물고기 미리 보기',q:'경기도 민물고기생태학습관'},
+ {cat:'fish',name:'양평빙송어축제 (수미마을)',area:'단월면 곱다니길 55-2',dist:'약 15~20분',season:'2026.12.5 ~ 2027.3.7 · 10~17시',desc:'실내 돔 송어 맨손잡기, 빙어 뜰채, 눈썰매. 겨울엔 온 가족 낚시 체험.',q:'양평 수미마을'},
+ {cat:'kid',name:'양평 양떼목장',area:'용문면 은고갯길 112',dist:'약 25분',season:'화요일 휴무',desc:'양에게 건초를 주고 아기 동물과 만나는 목장.',q:'양평양떼목장'},
+ {cat:'kid',name:'민물고기생태학습관',area:'용문면 상광길 23-2',dist:'약 20~25분',season:'화~일 10~17시 · 무료',desc:'민물고기 70여 종과 철갑상어, 터치 풀, 먹이주기 체험.',tip:'아빠가 잡을 물고기 미리 보기',q:'경기도 민물고기생태학습관'},
+ {cat:'nature',name:'용문사 은행나무',area:'용문면 용문산로 782',dist:'약 25분',season:'연중 개방',desc:'천 년 넘은 높이 42m 은행나무. 가을 단풍 명소.',q:'양평 용문사'},
  {cat:'nature',name:'국립 산음자연휴양림',area:'단월면 고북길 347',dist:'약 20분',season:'일일개장 9~18시',desc:'숲길 산책과 계곡. 퇴실 후 한나절 코스.',q:'국립 산음자연휴양림'}
 ];
-const NCAT={fish:'낚시터',kid:'아이 체험',nature:'숲·계곡'};
+const NCAT={fish:'낚시터',kid:'아이 체험',nature:'관광·자연'};
 const NICON={"fish": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 12c3-5 9-6 13-3l5-3v12l-5-3c-4 3-10 2-13-3z\"/><circle cx=\"8\" cy=\"11\" r=\"1\" fill=\"currentColor\"/></svg>", "kid": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z\"/></svg>", "nature": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3l6 9h-4l4 6H6l4-6H6z\"/><path d=\"M12 18v3\"/></svg>"};
 (function(){
- const box=document.getElementById('nlist'),fl=document.getElementById('nfilter');if(!box)return;
  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
- function draw(c){box.innerHTML=NEARBY.filter(p=>!c||p.cat===c).map(p=>'<article class="ncard"><span class="ic '+p.cat+'" aria-hidden="true">'+NICON[p.cat]+'</span><h3>'+esc(p.name)+'</h3><p class="meta"><b>'+esc(NCAT[p.cat])+'</b> · 차로 '+esc(p.dist)+' · '+esc(p.season)+'</p><p>'+esc(p.desc)+'</p>'+(p.tip?'<p class="tip">'+esc(p.tip)+'</p>':'')+'<p class="meta">'+esc(p.area)+'</p><div class="links"><a href="https://map.naver.com/p/search/'+encodeURIComponent(p.q)+'" target="_blank" rel="noopener">네이버 지도</a><a href="https://map.kakao.com/?q='+encodeURIComponent(p.q)+'" target="_blank" rel="noopener">카카오맵</a></div></article>').join('');
-  for(const b of fl.children)b.setAttribute('aria-pressed',b.dataset.c===(c||''))}
- fl.innerHTML=[['','전체']].concat(Object.entries(NCAT)).map(([k,v])=>'<button type="button" data-c="'+k+'">'+v+'</button>').join('');
- fl.addEventListener('click',e=>{const b=e.target.closest('button');if(b)draw(b.dataset.c)});
- draw('');
+ const card=p=>'<article class="ncard"><span class="ic '+p.cat+'" aria-hidden="true">'+NICON[p.cat]+'</span><h3>'+esc(p.name)+'</h3><p class="meta"><b>'+esc(NCAT[p.cat])+'</b> · 차로 '+esc(p.dist)+'</p><p>'+esc(p.desc)+'</p>'+(p.tip?'<p class="tip">'+esc(p.tip)+'</p>':'')+'<p class="meta">'+esc(p.season)+'<br>'+esc(p.area)+'</p><div class="links"><a href="https://map.naver.com/p/search/'+encodeURIComponent(p.q)+'" target="_blank" rel="noopener">네이버 지도</a><a href="https://map.kakao.com/?q='+encodeURIComponent(p.q)+'" target="_blank" rel="noopener">카카오맵</a></div></article>';
+ for(const g of document.querySelectorAll('[data-group]'))g.innerHTML=NEARBY.filter(p=>g.dataset.group==='fish'?p.cat==='fish':p.cat!=='fish').map(card).join('');
 })();
 for(const f of document.querySelectorAll('form')){
  f.addEventListener('submit',async e=>{
