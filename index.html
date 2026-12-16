@@ -101,6 +101,7 @@ nav.menu .soon{font-size:10px;font-weight:700;background:var(--ink);color:#fff;b
 .pcard h3{font-size:16px;margin-bottom:2px}
 .pcard p{color:var(--soft);margin:0;font-size:15px}
 .pcard .when{position:absolute;top:12px;left:12px;font-size:12px;font-weight:700;color:var(--ink);background:#fff;border-radius:999px;padding:5px 11px;box-shadow:var(--shadow);max-width:calc(100% - 24px)}
+.ftrip{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}.ftrip .pcard img{aspect-ratio:3/2}.ftrip-wide{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:var(--r-md);display:block}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px;padding:0;list-style:none}
 .chips li{font-size:12px;font-weight:500;background:var(--wash);color:var(--body);border-radius:999px;padding:3px 10px}
 .zprice{font-weight:700;color:var(--ink);margin:0 0 4px;font-size:15px}
@@ -638,27 +639,31 @@ a.ncard.lk{text-decoration:none;color:inherit;transition:border-color .15s}a.nca
 
 <!-- 단체·현장학습 -->
 <section class="view" id="v-group">
- <div class="band"><div class="wrap">
+ <div class="hero" style="background-image:url(img/group-hero.jpg)" role="img" aria-label="노란 버스에서 내려 선생님을 따라 짝꿍 손을 잡고 캠핑장으로 걸어 들어가는 아이들"><div class="wrap">
   <span class="badge">유치원 · 어린이집 · 초등 저학년</span>
   <h1>버스에서 내리자마자 신나고, 돌아가는 버스에서 다 잠드는 하루</h1>
-  <p class="lead" style="margin-top:12px">토끼 마을, 사계절 튜브 썰매장, 실내놀이터, 트램펄린, 에어바운스가 한 울타리 안에 모여 있어요. 인솔 선생님이 아이들을 한눈에 볼 수 있고, 비가 와도 실내에서 이어서 놀 수 있어요.</p>
+ </div></div>
+ <div class="band" style="padding-bottom:0"><div class="wrap">
+  <p class="lead">토끼 마을, 사계절 튜브 썰매장, 실내놀이터, 트램펄린, 에어바운스가 한 울타리 안에 모여 있어요. 인솔 선생님이 아이들을 한눈에 볼 수 있고, 비가 와도 실내에서 이어서 놀 수 있어요.</p>
  </div></div>
  <div class="band sand"><div class="wrap">
   <h2>현장학습 코스 예시 (2시간 30분)</h2>
-  <div class="scroll" style="margin-top:14px"><table style="max-width:860px">
-   <thead><tr><th>시간</th><th>활동</th><th>배우는 것</th></tr></thead>
-   <tbody>
-    <tr><td>10:00</td><td>토끼 마을 먹이주기 · 관찰</td><td>작은 동물 아끼기, 관찰 그림 그리기</td></tr>
-    <tr><td>10:40</td><td>사계절 튜브 썰매장</td><td>차례 지키기, 대근육 활동</td></tr>
-    <tr><td>11:20</td><td>트램펄린 · 에어바운스</td><td>신체 활동, 친구와 함께 놀기</td></tr>
-    <tr><td>12:00</td><td>실내놀이터 · 점심 도시락</td><td>비 오는 날에도 그대로 진행</td></tr>
-    <tr><td>여름</td><td>물 300톤 규모 야외 에어바운스 수영장</td><td>물놀이 안전 약속 (6월 중순 주말 · 7~8월 매일 운영)</td></tr>
-   </tbody></table></div>
-  <ul class="list" style="margin-top:14px">
+  <div class="grid ftrip" style="margin-top:18px">
+   <article class="pcard"><img src="img/group-rabbit.jpg" alt="울타리 앞에 쪼그려 앉아 토끼에게 채소를 건네는 아이들과 선생님" loading="lazy"><span class="when">10:00</span><div class="tx"><h3>토끼 마을 먹이주기 · 관찰</h3><p>작은 동물 아끼기, 관찰 그림 그리기</p></div></article>
+   <article class="pcard"><img src="img/group-sled.jpg" alt="롤러 미끄럼틀에서 튜브를 타고 내려오는 아이와 줄 서서 기다리는 친구들" loading="lazy"><span class="when">10:40</span><div class="tx"><h3>사계절 튜브 썰매장</h3><p>차례 지키기, 대근육 활동</p></div></article>
+   <article class="pcard"><img src="img/group-bounce.jpg" alt="그물 울타리가 있는 트램펄린에서 뛰는 아이와 차례를 기다리는 친구들" loading="lazy"><span class="when">11:20</span><div class="tx"><h3>트램펄린 · 에어바운스</h3><p>신체 활동, 친구와 함께 놀기</p></div></article>
+   <article class="pcard"><img src="img/group-lunch.jpg" alt="실내놀이터 돗자리에 둘러앉아 도시락을 먹는 아이들" loading="lazy"><span class="when">12:00</span><div class="tx"><h3>실내놀이터 · 점심 도시락</h3><p>비 오는 날에도 그대로 진행</p></div></article>
+   <article class="pcard"><img src="img/group-pool.jpg" alt="구명조끼를 입고 대형 에어바운스 수영장에서 노는 아이들과 지켜보는 선생님" loading="lazy"><span class="when">여름</span><div class="tx"><h3>물 300톤 에어바운스 수영장</h3><p>물놀이 안전 약속 (6월 중순 주말 · 7~8월 매일 운영)</p></div></article>
+  </div>
+  <div class="g2" style="margin-top:34px">
+   <img class="ftrip-wide" src="img/group-drawing.jpg" alt="토끼를 보며 나무 테이블에서 크레파스로 토끼 그림을 그리는 아이들" loading="lazy">
+   <div><h3 style="margin-bottom:10px">토끼를 보고, 그리고, 기억해요</h3>
+  <ul class="list" style="margin:0">
    <li>평일 오전 단체 이용을 받아요. 인원과 날짜에 맞춰 시간표를 조정해 드려요.</li>
    <li>안전 안내문과 가정통신문 양식을 미리 보내 드려요.</li>
    <li>요금은 인원과 계절에 따라 안내해 드려요.</li>
-  </ul>
+  </ul></div>
+  </div>
  </div></div>
  <div class="band"><div class="wrap g2" style="align-items:start">
   <div>
