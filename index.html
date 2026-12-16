@@ -102,6 +102,7 @@ nav.menu .soon{font-size:10px;font-weight:700;background:var(--ink);color:#fff;b
 .pcard p{color:var(--soft);margin:0;font-size:15px}
 .pcard .when{position:absolute;top:12px;left:12px;font-size:12px;font-weight:700;color:var(--ink);background:#fff;border-radius:999px;padding:5px 11px;box-shadow:var(--shadow);max-width:calc(100% - 24px)}
 .ftrip{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}.ftrip .pcard img{aspect-ratio:3/2}.ftrip-wide{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:var(--r-md);display:block}
+.mbook{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:24px;align-items:center;background:#fff;border:1px solid var(--sandline);border-radius:var(--r-md);padding:20px;margin-top:30px}.mbook img{width:100%;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.12);display:block}@media(max-width:600px){.mbook{grid-template-columns:minmax(0,1fr)}.mbook img{max-width:200px;margin:0 auto}}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px;padding:0;list-style:none}
 .chips li{font-size:12px;font-weight:500;background:var(--wash);color:var(--body);border-radius:999px;padding:3px 10px}
 .zprice{font-weight:700;color:var(--ink);margin:0 0 4px;font-size:15px}
@@ -619,8 +620,22 @@ a.ncard.lk{text-decoration:none;color:inherit;transition:border-color .15s}a.nca
    <ol class="steps">
     <li><b>오후 2시</b>체크인하고 짐만 내리면 아빠는 가까운 제휴 낚시터로 출발해요.</li>
     <li><b>오후 내내</b>엄마와 아이는 튜브 썰매장, 에어바운스, 토끼 먹이주기로 놀아요.</li>
-    <li><b>해 질 녘</b>아빠가 돌아오면 아이가 '꼬마 낚시왕 미션북'에 오늘의 조과를 기록해요.</li>
+    <li><b>해 질 녘</b>아빠가 돌아오면 아이가 <a href="#missionbook">'꼬마 낚시왕 미션북'</a>에 오늘의 조과를 기록해요.</li>
    </ol>
+  </div>
+  <div class="mbook" id="missionbook">
+   <img src="img/missionbook-cover.jpg" alt="파란 표지에 노란 물고기가 그려진 손바닥 크기 꼬마 낚시왕 미션북 표지" loading="lazy">
+   <div>
+    <span class="tag">아빠는 출조 중 패키지 · 아이 1명당 1권</span>
+    <h3 style="margin:10px 0 6px;font-size:22px">꼬마 낚시왕 미션북</h3>
+    <p style="margin:0 0 8px;color:var(--body)">아빠가 물고기를 낚는 동안, 아이는 캠핑장의 미션을 낚아요. 체크인할 때 손바닥만 한 미션 수첩을 드려요.</p>
+    <ul class="chips"><li>토끼 먹이 주기</li><li>썰매 3번</li><li>트램펄린 10번 점프</li><li>물고기 그리기</li><li>아빠 물고기 길이 재기</li><li>별 이어 물고기자리</li><li>계절 놀이</li><li>가족 사진</li></ul>
+    <ul class="list">
+     <li>미션을 깰 때마다 매점에서 도장을 찍어 드려요.</li>
+     <li>도장 4개면 매점 간식 1개, 8개를 다 모으면 수료증과 간식 선물을 드려요.</li>
+     <li>다음 방문 때 1권을 가져오면 2권 '꼬마 선장' 편과 간식 1개로 바꿔 드려요.</li>
+    </ul>
+   </div>
   </div>
   <h3 style="margin:30px 0 14px">가까운 낚시터</h3>
   <div class="grid" data-group="fish"></div>
@@ -811,7 +826,7 @@ function show(){
  if(h==='ger'){h='glamping';jump='ger'}
  if(h==='refund'){h='camping';jump='refund-info';document.getElementById('refund-info').open=true}
  if(h==='kids'){h='play';jump='kids'}
- if(h==='fishing'||h==='tour'){jump=h;h='nearby'}
+ if(h==='fishing'||h==='tour'||h==='missionbook'){jump=h;h='nearby'}
  if(h==='daypass'){h='play';jump='daypass'}
  const v=views.includes(h)?h:'home';
  for(const id of views){document.getElementById('v-'+id).classList.toggle('on',id===v)}
