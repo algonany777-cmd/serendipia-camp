@@ -260,6 +260,12 @@ nav.menu{column-gap:16px}@media(min-width:861px){nav.menu{font-size:14.5px}}
 .ncard .meta b{color:var(--ink)}
 a.ncard.lk{text-decoration:none;color:inherit;transition:border-color .15s}a.ncard.lk:hover{border-color:var(--ink)}
 .ncard p{margin:0;color:var(--body);font-size:15px}
+.ncard .nph{position:relative;margin:-20px -20px 8px;border-radius:var(--r-md) var(--r-md) 0 0;overflow:hidden}
+.ncard .nph .strip{cursor:pointer;display:flex;gap:4px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.ncard .nph .strip::-webkit-scrollbar{display:none}
+.ncard .nph img{height:200px;width:auto;flex:none;scroll-snap-align:start;object-fit:cover;display:block}
+.ncard .nph .staged{position:absolute;left:10px;top:10px;background:rgba(0,0,0,.62);color:#fff;font-size:12px;font-weight:600;padding:4px 9px;border-radius:999px}
+.ncard .nph .cnt{position:absolute;right:10px;bottom:10px;background:rgba(255,255,255,.9);color:var(--ink);font-size:12px;padding:3px 8px;border-radius:999px}
 .ncard .tip{font-size:14px;background:var(--wash);border-radius:10px;padding:8px 12px;color:var(--ink)}
 .ncard .links{margin-top:auto;padding-top:8px;font-size:14px;display:flex;gap:12px;flex-wrap:wrap}
 .pkg{background:var(--forest);color:#fff;border-radius:var(--r-lg);padding:clamp(24px,4vw,40px)}
@@ -637,7 +643,8 @@ a.ncard.lk{text-decoration:none;color:inherit;transition:border-color .15s}a.nca
     </ul>
    </div>
   </div>
-  <h3 style="margin:30px 0 14px">가까운 낚시터</h3>
+  <h3 style="margin:30px 0 6px">가까운 낚시터</h3>
+  <p style="margin:0 0 14px;font-size:13px;color:var(--soft)">낚시터 사진은 이용 분위기를 보여 드리는 연출 이미지로, 실제 시설과 다를 수 있어요.</p>
   <div class="grid" data-group="fish"></div>
  </div></div>
  <div class="band" id="tour"><div class="wrap">
@@ -842,8 +849,8 @@ gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight')gal.scrollBy({left:ga
 
 /* 근처 관광지: 이 목록만 고치면 화면이 바뀝니다 (cat: fish 낚시터 / kid 아이 체험 / nature 관광·자연) */
 const NEARBY=[
- {cat:'fish',name:'대명낚시터',area:'단월면 소부록길 35',dist:'3분 (1.7km)',season:'사계절 · 24시간',desc:'메기·향어 잡이터. 겨울엔 하우스 낚시, 봄부터 장어.',tip:'아빠는 출조 중 제휴 예정',tel:'010-5379-3624',q:'양평 대명낚시터'},
- {cat:'fish',name:'백동낚시터',area:'단월면 백동길 269-19',dist:'7분 (3.7km)',season:'사계절',desc:'붕어·향어·메기·잉어를 노리는 저수지 낚시터.',tip:'겨울엔 얼음이 얼면 빙어낚시, 얼지 않으면 수상낚시',tel:'031-771-7750',q:'양평 백동낚시터'},
+ {cat:'fish',name:'대명낚시터',area:'단월면 소부록길 35',dist:'3분 (1.7km)',season:'사계절 · 24시간',desc:'메기·향어 잡이터. 겨울엔 하우스 낚시, 봄부터 장어.',tip:'아빠는 출조 중 제휴 예정',tel:'010-5379-3624',q:'양평 대명낚시터',imgs:[['img/fish-daemyeong-1.jpg','산으로 둘러싸인 네모난 낚시터 둑에서 아빠가 찌를 보고 딸과 엄마가 곁에 있는 그림'],['img/fish-daemyeong-2.jpg','해 질 녘 전자찌가 빛나는 낚시터에서 아빠와 아들이 밤낚시하는 그림'],['img/fish-daemyeong-3.jpg','아빠가 큰 메기를 들어 올리고 딸이 환호하는 그림']]},
+ {cat:'fish',name:'백동낚시터',area:'단월면 백동길 269-19',dist:'7분 (3.7km)',season:'사계절',desc:'붕어·향어·메기·잉어를 노리는 저수지 낚시터.',tip:'겨울엔 얼음이 얼면 빙어낚시, 얼지 않으면 수상낚시',tel:'031-771-7750',q:'양평 백동낚시터',imgs:[['img/fish-baekdong-1.jpg','물안개 낀 저수지 나무 데크에서 아빠와 아들이 나란히 낚시하는 그림'],['img/fish-baekdong-2.jpg','나무 그늘 피크닉 테이블에서 엄마와 딸이 쉬고 아빠는 물가에서 낚시하는 그림'],['img/fish-baekdong-3.jpg','아이가 처음 잡은 물고기를 들고 웃는 그림']]},
  {cat:'fish',name:'양평빙송어축제 (수미마을)',area:'단월면 곱다니길 55-2',dist:'14분 (7.6km)',season:'2026.12.5 ~ 2027.3.7 · 10~17시',desc:'실내 돔 송어 맨손잡기, 빙어 뜰채, 눈썰매. 겨울엔 온 가족 낚시 체험.',tel:'031-775-5205',q:'양평 수미마을'},
  {cat:'kid',name:'양평 양떼목장',area:'용문면 은고갯길 112',dist:'약 25분',season:'화요일 휴무',desc:'양에게 건초를 주고 아기 동물과 만나는 목장.',q:'양평양떼목장'},
  {cat:'kid',name:'민물고기생태학습관',area:'용문면 상광길 23-2',dist:'약 20~25분',season:'화~일 10~17시 · 무료',desc:'민물고기 70여 종과 철갑상어, 터치 풀, 먹이주기 체험.',tip:'아빠가 잡을 물고기 미리 보기',q:'경기도 민물고기생태학습관'},
@@ -854,8 +861,10 @@ const NCAT={fish:'낚시터',kid:'아이 체험',nature:'관광·자연'};
 const NICON={"fish": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 12c3-5 9-6 13-3l5-3v12l-5-3c-4 3-10 2-13-3z\"/><circle cx=\"8\" cy=\"11\" r=\"1\" fill=\"currentColor\"/></svg>", "kid": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z\"/></svg>", "nature": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3l6 9h-4l4 6H6l4-6H6z\"/><path d=\"M12 18v3\"/></svg>"};
 (function(){
  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
- const card=p=>'<article class="ncard"><span class="ic '+p.cat+'" aria-hidden="true">'+NICON[p.cat]+'</span><h3>'+esc(p.name)+'</h3><p class="meta"><b>'+esc(NCAT[p.cat])+'</b> · 차로 '+esc(p.dist)+'</p><p>'+esc(p.desc)+'</p>'+(p.tip?'<p class="tip">'+esc(p.tip)+'</p>':'')+'<p class="meta">'+esc(p.season)+'<br>'+esc(p.area)+'</p>'+(p.tel?'<p class="meta">전화 <a href="tel:'+esc(p.tel.replace(/-/g,''))+'">'+esc(p.tel)+'</a></p>':'')+'<div class="links"><a href="https://map.naver.com/p/search/'+encodeURIComponent(p.q)+'" target="_blank" rel="noopener">네이버 지도</a><a href="https://map.kakao.com/?q='+encodeURIComponent(p.q)+'" target="_blank" rel="noopener">카카오맵</a></div></article>';
+ const photos=p=>p.imgs?'<div class="nph"><div class="strip">'+p.imgs.map(i=>'<img src="'+esc(i[0])+'" alt="'+esc(i[1])+'" loading="lazy">').join('')+'</div><span class="staged">연출 이미지</span><span class="cnt">옆으로 넘기기 · '+p.imgs.length+'장</span></div>':'';
+ const card=p=>'<article class="ncard">'+photos(p)+'<span class="ic '+p.cat+'" aria-hidden="true">'+NICON[p.cat]+'</span><h3>'+esc(p.name)+'</h3><p class="meta"><b>'+esc(NCAT[p.cat])+'</b> · 차로 '+esc(p.dist)+'</p><p>'+esc(p.desc)+'</p>'+(p.tip?'<p class="tip">'+esc(p.tip)+'</p>':'')+'<p class="meta">'+esc(p.season)+'<br>'+esc(p.area)+'</p>'+(p.tel?'<p class="meta">전화 <a href="tel:'+esc(p.tel.replace(/-/g,''))+'">'+esc(p.tel)+'</a></p>':'')+'<div class="links"><a href="https://map.naver.com/p/search/'+encodeURIComponent(p.q)+'" target="_blank" rel="noopener">네이버 지도</a><a href="https://map.kakao.com/?q='+encodeURIComponent(p.q)+'" target="_blank" rel="noopener">카카오맵</a></div></article>';
  for(const g of document.querySelectorAll('[data-group]'))g.innerHTML=NEARBY.filter(p=>g.dataset.group==='fish'?p.cat==='fish':p.cat!=='fish').map(card).join('');
+ for(const st of document.querySelectorAll('.ncard .nph .strip'))st.addEventListener('click',()=>{const end=st.scrollLeft+st.clientWidth>=st.scrollWidth-4;st.scrollTo({left:end?0:st.scrollLeft+st.clientWidth,behavior:'smooth'})});
 })();
 for(const f of document.querySelectorAll('form')){
  f.addEventListener('submit',async e=>{
