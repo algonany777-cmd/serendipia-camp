@@ -564,7 +564,7 @@ a.ncard.lk{text-decoration:none;color:inherit;transition:border-color .15s}a.nca
     <li><b>아이 인원</b><span>아이도 어른과 똑같이 인원에 포함돼요. 4명까지는 사이트 요금(1박 70,000원)에 포함되고, 5번째 1명부터 1박에 10,000원이 추가돼요.</span></li>
     <li><b>수영장</b><span>6월 중순부터 주말 프리 오픈(11~17시), 7~8월은 매일 운영. 음식물은 가지고 들어갈 수 없어요.</span></li>
     <li><b>비 오는 날</b><span>실내놀이터와 찜질방은 날씨와 상관없이 이용할 수 있어요.</span></li>
-    <li><b>다쳤을 때</b><span>매점·체크인 사무실에 구급약품이 있어요.</span></li>
+    <li><b>다쳤을 때</b><span>매점·체크인 사무실에 밴드·거즈·냉각팩 같은 처치용품 구급함이 있어요. 먹는 약은 드릴 수 없으니 아이 해열제와 상비약은 꼭 챙겨 오세요. <a href="#first-aid">응급 안내 보기</a></span></li>
     <li><b>밤에는</b><span>20:00부터 매너타임. 아이들이 푹 잘 수 있게 조용히 지켜 주세요.</span></li>
    </ul>
   </div>
@@ -716,7 +716,27 @@ a.ncard.lk{text-decoration:none;color:inherit;transition:border-color .15s}a.nca
    <li><b>14:00 / 12:00</b><span>체크인 / 체크아웃. 이른 입실이나 조기 퇴실은 미리 알려 주세요.</span></li>
    <li><b>20:00 ~ 08:00</b><span>매너타임. 음악과 대화 소리를 낮춰 아이들이 푹 잘 수 있게 함께 지켜 주세요.</span></li>
    <li><b>~ 22:00</b><span>개수대·샤워장 이용 시간 (여자 샤워실은 매점 운영 시간 내). 샤워는 무료예요.</span></li>
-   <li><b>09:00 ~ 20:00</b><span>매점·체크인 사무실 (월~목). 금~일은 21:00까지. 구급약품이 있어요.</span></li>
+   <li><b>09:00 ~ 20:00</b><span>매점·체크인 사무실 (월~목). 금~일은 21:00까지. 처치용품 구급함이 있어요.</span></li>
+  </ul>
+  <h2 id="guide-first-aid" style="margin-top:36px">다쳤을 때 · 상비약 안내</h2>
+  <div class="g2" style="margin-top:12px;align-items:start">
+   <div class="card">
+    <h3>구급함은 처치용품만 있어요</h3>
+    <p>매점·체크인 사무실에 구급함이 있어요. 필요한 물품을 말씀해 주시면 꺼내 드리고, 처치는 보호자께서 직접 해 주세요.</p>
+    <ul class="chips" style="margin-top:12px"><li>일회용 밴드</li><li>멸균거즈</li><li>상처 세척용 식염수</li><li>습윤밴드</li><li>탄력붕대</li><li>의료용 테이프</li><li>화상용 드레싱</li><li>순간냉각팩</li><li>삼각건·부목</li><li>벌침 제거 카드</li><li>핀셋·응급가위</li><li>체온계</li><li>은박 보온담요</li></ul>
+   </div>
+   <div class="warn" role="note">
+    <h3>먹는 약은 챙겨 오세요</h3>
+    <ul>
+     <li>해열제·소화제·감기약·지사제·멀미약 같은 <b>먹는 약은 캠핑장에서 드리거나 판매할 수 없어요.</b></li>
+     <li>아이 해열제, 평소 드시는 약, 알레르기약은 꼭 챙겨 오세요.</li>
+     <li>연고나 바르는 약도 가져오신 것을 써 주세요.</li>
+    </ul>
+   </div>
+  </div>
+  <ul class="hours" style="margin-top:16px">
+   <li><b>응급 상황</b><span>의식·호흡 이상, 심한 출혈, 골절이 의심되면 바로 <b>119</b>에 전화해 주세요. 신고할 주소는 <b>경기도 양평군 단월면 마산머리길 28-36</b>이에요. 직원에게도 바로 알려 주세요.</span></li>
+   <li><b>가까운 응급실</b><span>양평병원 24시간 응급실 (양평읍 중앙로 129) · <span style="white-space:nowrap">031-770-5000</span></span></li>
   </ul>
   <h2 style="margin-top:36px">물품 대여</h2>
   <p class="note">1회 기준, 현장 결제. 수량이 한정돼 주말·성수기엔 일찍 마감될 수 있어요. 퇴실 전 반납해 주세요.</p>
@@ -835,6 +855,7 @@ function show(){
  if(h==='kids'){h='play';jump='kids'}
  if(h==='fishing'||h==='tour'||h==='missionbook'){jump=h;h='nearby'}
  if(h==='daypass'){h='play';jump='daypass'}
+ if(h==='first-aid'){h='guide';jump='guide-first-aid'}
  const v=views.includes(h)?h:'home';
  for(const id of views){document.getElementById('v-'+id).classList.toggle('on',id===v)}
  const cur=(location.hash==='#ger')?'#ger':'#'+v;
