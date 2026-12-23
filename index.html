@@ -839,10 +839,14 @@ const SITE = {
 {
 for(const el of document.querySelectorAll('.pods'))el.textContent=SITE.podCount?' '+SITE.podCount+'대':'';
 for(const el of document.querySelectorAll('.gers'))el.textContent=SITE.gerCount;
+/* 방문 통계(구글 애널리틱스): 전화 버튼·문의 접수 횟수만 집계. 이름·연락처 등 입력 내용은 보내지 않습니다. */
+const track=(name,params)=>{try{gtag('event',name,params||{})}catch(_){}};
+const viewName=()=>{const v=document.querySelector('[id^="v-"].on');return v?v.id.slice(2):'home'};
 const telPop=document.getElementById('telPop');
+for(const a of telPop.querySelectorAll('a[href^="tel:"]'))a.addEventListener('click',()=>track('phone_call',{page_section:viewName()}));
 document.getElementById('telClose').addEventListener('click',()=>telPop.close());
 telPop.addEventListener('click',e=>{if(e.target===telPop)telPop.close()});
-for(const a of document.querySelectorAll('a[href^="tel:"]')){if(a.closest('#telPop'))continue;a.addEventListener('click',e=>{e.preventDefault();telPop.showModal()})}
+for(const a of document.querySelectorAll('a[href^="tel:"]')){if(a.closest('#telPop'))continue;a.addEventListener('click',e=>{e.preventDefault();telPop.showModal();track('phone_click',{page_section:viewName()})})}
 const pop=document.getElementById('camfitPop');
 document.getElementById('camfitClose').addEventListener('click',()=>pop.close());
 pop.addEventListener('click',e=>{if(e.target===pop)pop.close()});
@@ -896,7 +900,7 @@ for(const f of document.querySelectorAll('form')){
  f.addEventListener('submit',async e=>{
   e.preventDefault();const ok=f.querySelector('.ok');const fd=new FormData(f);fd.append('_subject','[세렌디피아] '+fd.get('구분')+' - '+(fd.get('name')||''));
   try{if(!SITE.formspreeId)throw 0;const r=await fetch('https://formspree.io/f/'+SITE.formspreeId,{method:'POST',headers:{'Accept':'application/json'},body:fd});if(!r.ok)throw 0;
-   const k=f.dataset.kind,c=k.charCodeAt(k.length-1);ok.textContent=k+((c-44032)%28?'이':'가')+' 접수됐어요. 순서대로 연락드릴게요.';f.reset();}
+   const k=f.dataset.kind,c=k.charCodeAt(k.length-1);ok.textContent=k+((c-44032)%28?'이':'가')+' 접수됐어요. 순서대로 연락드릴게요.';f.reset();track('generate_lead',{form_kind:k});}
   catch(_){ok.textContent='지금은 온라인 접수가 어려워요. 010-6557-9600으로 전화나 문자 주시면 바로 안내해 드릴게요.';}
   ok.classList.add('show');
  });
