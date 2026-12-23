@@ -37,7 +37,7 @@ img 폴더 안의 같은 이름 파일을 새 사진으로 덮어쓰세요.
   pod-village.jpg(우주선 글램핑 대표·예상 이미지) pod1.jpg(설치 중인 실제 우주선)
   pod-g1~pod-g8.jpg(우주선 객실 미리 보기, 제조사 예시 사진)
   case-1~case-5.jpg(같은 모델 시공 사례 · 전남 고흥. 우리 완공 사진이 생기면 교체)
-  caravan.jpg(W존 카라반 예상 이미지)
+  caravan-w.jpg(W존 카라반 예상 이미지)
   편의시설 실제 사진: f-shower(샤워실) f-powder(파우더룸) f-locker(탈의실) f-building(화장실·샤워장 건물)
                       f-sink(야외 개수대) f-sink2(실내 개수대) f-power(사이트 전기함) f-table(피크닉 테이블)
 
