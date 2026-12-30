@@ -1,0 +1,29 @@
+name: build-pages
+# index.html 이 바뀌면 메뉴별 페이지와 sitemap.xml 을 다시 만듭니다.
+on:
+  push:
+    branches: [main]
+    paths: ['index.html', 'tools/build_pages.py']
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: build-pages
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/build_pages.py
+      - name: Commit if pages changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A
+          # 날짜만 바뀐 sitemap 은 올리지 않음
+          if git diff --cached --quiet -- . ':!sitemap.xml'; then echo "no change"; exit 0; fi
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git commit -m "메뉴별 페이지 자동 갱신"
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

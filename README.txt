@@ -61,3 +61,10 @@ index.html 에서 Ctrl+F 로 "const NEARBY" 를 찾으세요. 장소마다 { } �
   낚시터(fish)는 '아빠는 출조 중' 아래에, 나머지는 '가족 관광지'에 자동으로 들어갑니다.
   name(이름) area(주소) dist(차로 걸리는 시간) season(운영) desc(설명) tip(한 줄 팁, 없어도 됨) tel(전화번호, 없어도 됨) q(지도 검색어)
 줄을 복사해 붙여 넣고 내용만 바꾸면 카드가 하나 늘어납니다. 종류 이름은 바로 아래 NCAT 에서 바꿉니다.
+
+[검색 노출 - 메뉴별 페이지]
+고칠 파일은 언제나 맨 위 index.html 하나입니다.
+camping, glamping, play, nearby, group, guide, contact 폴더와 sitemap.xml 은 index.html 로 자동 생성되니 직접 고치지 마세요.
+GitHub 에 index.html 을 올리면 1~3분 안에 자동으로 다시 만들어집니다 (Actions 의 build-pages).
+메뉴별 검색 제목·설명은 tools/build_pages.py 의 PAGES 에서 고칩니다. 첫 화면 제목·설명은 index.html 맨 위에 있습니다.
+네이버·구글 소유 확인 태그는 index.html 맨 위 "소유 확인 태그" 안내 줄 아래에 붙여 넣습니다.
