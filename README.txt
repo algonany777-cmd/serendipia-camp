@@ -45,6 +45,7 @@ img 폴더 안의 같은 이름 파일을 새 사진으로 덮어쓰세요.
 이미 연결되어 있어요(formspreeId: 'xoewjqpr'). 접수 내용은 Formspree 에 등록한 이메일로 옵니다.
 메일 제목의 [세렌디피아] 글램핑 대기명단 / 문의 로 구분됩니다.
 무료 플랜은 한 달 50건까지입니다.
+intakeUrl: 같은 내용을 구글 시트 '세렌디피아 양평 예약·문의 접수함'에 적고 알림을 보내는 Make 자동화 주소입니다. 지우거나 바꾸지 마세요.
 
 [GitHub Pages 게시]
 1. github.com 저장소에 zip 을 푼 파일과 폴더(index.html, img 폴더, CNAME, README.txt)를 올립니다.

@@ -413,7 +413,9 @@ const SITE = {
   /* 대기명단·문의 접수용 Formspree 폼 ID (README.txt 참고).
      예: https://formspree.io/f/abcdwxyz 이면 formspreeId: 'abcdwxyz'
      비워 두면 폼 대신 문자 안내 문구가 나옵니다. */
-  formspreeId: 'xoewjqpr'
+  formspreeId: 'xoewjqpr',
+  /* 문의가 들어오면 구글 시트 '접수함'에 적고 알림을 보내는 자동화(Make) 주소. 지우면 메일 접수만 됩니다. */
+  intakeUrl: 'https://hook.eu1.make.com/ctke7i69poe5mfi2fahvsgac5uonhuzk'
 };
 /* ========================== */
 {
@@ -475,7 +477,12 @@ const NICON={"fish": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentC
 for(const f of document.querySelectorAll('form')){
  f.addEventListener('submit',async e=>{
   e.preventDefault();const ok=f.querySelector('.ok');const fd=new FormData(f);fd.append('_subject','[세렌디피아] '+fd.get('구분')+' - '+(fd.get('name')||''));
-  try{if(!SITE.formspreeId)throw 0;const r=await fetch('https://formspree.io/f/'+SITE.formspreeId,{method:'POST',headers:{'Accept':'application/json'},body:fd});if(!r.ok)throw 0;
+  /* 메일(Formspree)과 접수함(Make) 두 곳으로 보내고, 한 곳이라도 받으면 접수 완료로 안내 */
+  const v=k=>(fd.get(k)||'').trim();
+  const row=new URLSearchParams({kind:[v('구분'),v('type')||v('room')||v('org')].filter(Boolean).join(' · '),name:v('name'),phone:v('phone'),when:v('when')||[v('date'),v('people')].filter(Boolean).join(' · '),message:v('message')});
+  const send=(url,opt)=>url?fetch(url,{method:'POST',...opt}).then(r=>{if(!r.ok)throw 0}):Promise.reject();
+  try{const sent=await Promise.allSettled([send(SITE.formspreeId&&'https://formspree.io/f/'+SITE.formspreeId,{headers:{'Accept':'application/json'},body:fd}),send(SITE.intakeUrl,{body:row})]);
+   if(!sent.some(x=>x.status==='fulfilled'))throw 0;
    const k=f.dataset.kind,c=k.charCodeAt(k.length-1);ok.textContent=k+((c-44032)%28?'이':'가')+' 접수됐어요. 순서대로 연락드릴게요.';f.reset();track('generate_lead',{form_kind:k});}
   catch(_){ok.textContent='지금은 온라인 접수가 어려워요. 010-6557-9600으로 문자 주시면 바로 안내해 드릴게요.';}
   ok.classList.add('show');
