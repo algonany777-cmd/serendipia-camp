@@ -291,7 +291,7 @@ a.ncard.lk{text-decoration:none;color:inherit;transition:border-color .15s}a.nca
  <nav class="menu" aria-label="주 메뉴">
   <a href="/camping/">사이트·요금</a><a href="/glamping/">우주선 글램핑<span class="soon">2027 봄</span></a><a href="/glamping/#caravan">카라반<span class="soon">준비 중</span></a><a href="/play/">놀이시설</a><a href="/nearby/">근처 관광지</a><a href="/group/">현장학습</a><a href="/guide/">이용 안내</a><a href="/contact/">예약·문의</a>
  </nav>
- <a class="btn sm camfit" href="/contact/">예약 문의</a>
+ <a class="btn sm camfit" href="sms:01065579600">문자 예약</a>
 </div></header>
 <div class="notice">2027년 1월 오픈 · 1월 4일부터 예약 접수 · 예약은 문자로 <a href="sms:01065579600">010-6557-9600</a></div>
 
@@ -346,7 +346,7 @@ a.ncard.lk{text-decoration:none;color:inherit;transition:border-color .15s}a.nca
    <p class="lead">원 이름과 예상 인원, 희망 날짜를 남겨 주시면 시간표와 요금을 보내 드려요.</p>
    <ul class="hours" style="margin-top:18px"><li><b>문자</b><span><a href="sms:01065579600">010-6557-9600</a><br><span class="note">문자 접수 07:00 ~ 21:00</span></span></li></ul>
   </div>
-  <form name="group" method="POST" data-kind="단체 문의">
+  <form id="group-form" name="group" method="POST" data-kind="단체 문의">
    <input type="hidden" name="구분" value="단체·현장학습 문의">
    <label>기관 이름<input name="org" required></label>
    <label>담당자 이름<input name="name" required autocomplete="name"></label>
@@ -393,8 +393,8 @@ a.ncard.lk{text-decoration:none;color:inherit;transition:border-color .15s}a.nca
  <div class="cta"><a class="btn mobile-only" href="sms:01065579600">바로 문자 보내기</a><button class="btn line" type="button" id="telClose">확인</button></div>
 </dialog>
 
-<!-- 휴대폰 하단 고정 바. 지금은 '예약 문의' 폼으로 연결. SITE.camfitUrl 을 넣으면 자동으로 온라인 예약 버튼으로 바뀝니다. -->
-<div class="callbar"><div class="cb-tx"><b>2027년 1월 오픈</b>1월 4일부터 예약 접수</div><a class="btn camfit" href="/contact/">예약 문의</a></div>
+<!-- 휴대폰 하단 고정 바. 지금은 문자 예약 안내로 연결. SITE.camfitUrl 을 넣으면 자동으로 온라인 예약 버튼으로 바뀝니다. -->
+<div class="callbar"><div class="cb-tx"><b>2027년 1월 오픈</b>1월 4일부터 예약 접수</div><a class="btn camfit" href="sms:01065579600">문자 예약</a></div>
 
 <script>
 /* ===== 쉽게 고치는 설정 =====
@@ -403,11 +403,11 @@ a.ncard.lk{text-decoration:none;color:inherit;transition:border-color .15s}a.nca
 const SITE = {
   podCount: 0,   // 우주선 글램핑 대수 (0이면 대수 표기 안 함)
   gerCount: 4,   // 카라반 대수 (W존)
-  /* 캠핏 예약 페이지 주소. 비워 두면 오른쪽 위와 휴대폰 하단의 '예약 문의' 버튼이 문의 폼으로 연결됩니다.
+  /* 캠핏 예약 페이지 주소. 비워 두면 오른쪽 위와 휴대폰 하단의 '문자 예약' 버튼이 문자 안내로 연결됩니다.
      주소를 넣으면 그 버튼들이 '캠핑, 글램핑 예약'으로 바뀌고 캠핏으로 연결됩니다.
      예: camfitUrl: 'https://camfit.co.kr/camp/xxxx' */
   camfitUrl: '',
-  /* 대기명단·문의 접수용 Formspree 폼 ID (README.txt 참고).
+  /* 현장학습 단체 문의 접수용 Formspree 폼 ID (README.txt 참고).
      예: https://formspree.io/f/abcdwxyz 이면 formspreeId: 'abcdwxyz'
      비워 두면 폼 대신 문자 안내 문구가 나옵니다. */
   formspreeId: 'xoewjqpr'
@@ -423,12 +423,12 @@ const telPop=document.getElementById('telPop');
 for(const a of telPop.querySelectorAll('a[href^="sms:"]'))a.addEventListener('click',()=>track('phone_call',{page_section:viewName()}));
 document.getElementById('telClose').addEventListener('click',()=>telPop.close());
 telPop.addEventListener('click',e=>{if(e.target===telPop)telPop.close()});
-for(const a of document.querySelectorAll('a[href^="sms:"]')){if(a.closest('#telPop'))continue;a.addEventListener('click',e=>{e.preventDefault();telPop.showModal();track('phone_click',{page_section:viewName()})})}
+for(const a of document.querySelectorAll('a[href^="sms:"]')){if(a.closest('#telPop'))continue;a.addEventListener('click',e=>{if(!a.href.startsWith('sms:'))return;e.preventDefault();telPop.showModal();track('phone_click',{page_section:viewName()})})}
 const pop=document.getElementById('camfitPop');
 document.getElementById('camfitClose').addEventListener('click',()=>pop.close());
 pop.addEventListener('click',e=>{if(e.target===pop)pop.close()});
 for(const c of document.querySelectorAll('.camfit')){
- /* camfitUrl 이 있으면 온라인 예약으로, 비어 있으면 '예약 문의' 폼(#contact)으로 연결 */
+ /* camfitUrl 이 있으면 온라인 예약으로, 비어 있으면 문자 예약 안내로 연결 */
  if(SITE.camfitUrl){c.href=SITE.camfitUrl;c.target='_blank';c.rel='noopener';c.textContent='캠핑, 글램핑 예약'}
 }
 const views=['home','camping','glamping','play','nearby','group','guide','contact'];
